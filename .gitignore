@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (large, version-pinned in DATA_VERSIONS.md)
+data/raw/
+data/processed/
+.DS_Store
