@@ -39,3 +39,22 @@ A 156-term disease also reached rank 1.
 
 Caveat: noiseless answers against the same profiles the model was built from.
 This is an upper bound, not a result. Real numbers require the simulator.
+
+## Headroom warning (2026-11-22)
+With seeds drawn directly from a disease's own annotation set, noiseless:
+40 random cases, 3 seeds, no questions asked.
+
+| ranker | median rank | recall@10 |
+| --- | --- | --- |
+| seed-only (ontology Bayes) | 1 | 0.85 |
+| Jaccard | 1 | 0.75 |
+
+Seed-only already reaches 85% recall@10 before a single question. That leaves
+almost no headroom for E1 to show that adaptive questioning helps.
+
+This is an artefact of noiseless seeds taken from the same profiles the model
+scores against. The simulator must make seeds materially weaker (frequency
+sampling, ancestor closure, spurious terms at rate lambda, flips, unknowns).
+TARGET: seed-only recall@10 in the 0.2 to 0.5 range on simulated cases.
+If it lands near 0.85 again, E1 will show all policies tied at ceiling and
+the experiment says nothing.
