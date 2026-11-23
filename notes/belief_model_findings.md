@@ -58,3 +58,29 @@ sampling, ancestor closure, spurious terms at rate lambda, flips, unknowns).
 TARGET: seed-only recall@10 in the 0.2 to 0.5 range on simulated cases.
 If it lands near 0.85 again, E1 will show all policies tied at ceiling and
 the experiment says nothing.
+
+## Case difficulty, throwaway generator (2026-11-23)
+tests/toy_cases.py, not the reported simulator. Seeds drawn from the true
+ancestor-closed profile only.
+
+Spurious-term rate lambda has NO effect on seed-only ranking (R@10 stays
+0.49-0.60 across lambda 0 to 2.0), because seed-only asks no questions.
+Lambda only bites during questioning, which is correct.
+
+Earlier version drew seeds from the corrupted set: at lambda=0.15 only 55% of
+seeds came from the real profile, and R@10 fell to 0.20. That made the task
+hard because the evidence was fabricated, not because diagnosis is hard.
+Fixed. Aditi's simulator must do the same.
+
+Seed count is the real difficulty lever (lambda=0.15, 200 test cases):
+
+| seeds | R@1 | R@5 | R@10 | median rank |
+| --- | --- | --- | --- | --- |
+| 1 | 0.04 | 0.09 | 0.14 | 168 |
+| 2 | 0.13 | 0.28 | 0.34 | 28 |
+| 3 | 0.20 | 0.43 | 0.54 | 8 |
+| 5 | 0.40 | 0.67 | 0.71 | 3 |
+
+At the proposal's k=3, roughly 46% of cases are outside the top 10 after
+seeds, so there is headroom for questioning. E3's k sweep has a clean
+monotone gradient.
