@@ -43,6 +43,13 @@ class FlatNaiveBayes:
             hit = v
         return hit
 
+    def m(self, q: str) -> np.ndarray:
+        """Present-probability per disease before non-assessment, the flat
+        analogue of BayesianBeliefModel.m. CandidateGenerator uses it for the
+        balanced quota, so both models go through the same candidate procedure."""
+        a = self._annotated(q)
+        return a * self.p_hit + (1.0 - a) * self.p_fa
+
     def obs_prob_all(self, r: Response, q: str) -> np.ndarray:
         if r == "unknown":
             return np.full(self.N, self.u)

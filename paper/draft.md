@@ -1,7 +1,7 @@
 # Planning-Based Adaptive Phenotype Acquisition for Rare-Disease Diagnosis
 
-Draft, Markdown. Sections 2 to 4 and Limitations only. Abstract,
-introduction, related work, results, discussion and conclusion are not
+Draft, Markdown. Sections 2 to 6 only. Abstract,
+introduction, related work, discussion and conclusion are not
 written yet.
 
 Items marked **[FLAG]** could not be sourced from the repo or notes and must
@@ -55,7 +55,7 @@ diseases. After asking q and observing r,
     b'(d) = b(d) · O(r | d, q) / Σ_{d'} b(d') · O(r | d', q)
 
 The update is exact: no sampling or approximation is involved beyond the
-conditional independence of findings given the disease (Section 5). Because
+conditional independence of findings given the disease (Section 6). Because
 O(unknown | d, q) = u for every d, an "unknown" answer leaves b unchanged.
 
 **Expected information gain.** With entropy H(b) = −Σ_d b(d) log₂ b(d), the
@@ -116,7 +116,7 @@ development** and **4,435 test** diseases (30% / 70%). Model parameters are
 fitted only on development diseases. Evaluation cases are drawn only from
 test diseases. Because the split is over diseases, no test disease is seen
 during fitting, but the two splits share the ontology and the annotation
-conventions (Section 5).
+conventions (Section 6).
 
 **Reconciliation.** The 149,069 kept rows contain 497 repeats of a
 (disease, term) pair already seen, which are merged into one pair, leaving
@@ -274,7 +274,118 @@ which sweeps ε and u.
 
 ---
 
-## 5. Limitations
+## 5. Results
+
+### 5.1 Setup
+
+E1 compares the five policies on 1,000 simulated cases drawn uniformly, with
+replacement, from the 4,435 test diseases (887 distinct diseases). Every
+case has k = 3 seeds and a budget of B = 15 questions, and is run under five
+run seeds that vary answer noise, the random policy and the random candidate
+quota. Cases, seeds and random streams are identical across policies. The
+simulator uses λ = 0.15, ε = 0.05 and u = 0.2 with subsumed spurious
+semantics, and the agent's belief model uses β = 0.01, ε = 0.05 and u = 0.2.
+E1 is therefore the matched-noise condition (Section 4.4).
+
+Ranks average ties. questions-to-top-5 is the number of questions before
+the true disease first enters the top 5, censored at B = 15. It is reported
+with two fractions that partition the cases that do not finish in the top 5:
+*censored*, the true disease never reached the top 5, and *exited*, it
+reached the top 5 and finished outside it. Confidence intervals are 95%
+percentile bootstrap intervals over cases (2,000 resamples), after averaging
+each case over its five run seeds. Resampling (case, seed) pairs would treat
+the five seeds as independent observations and understate the intervals.
+Paired differences use the same cases for both arms.
+
+Before any question, the seeds alone give recall@10 = 0.542.
+
+### 5.2 E1: policy comparison
+
+**Table 1.** E1, subsumed semantics, matched noise, B = 15.
+
+| policy | R@1 | R@5 [95% CI] | R@10 | MRR | median rank | q to top 5 | censored | exited |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| random | 0.448 | 0.670 [0.649, 0.691] | 0.753 | 0.551 | 2 | 5.81 | 0.245 | 0.085 |
+| static | 0.506 | 0.721 [0.700, 0.742] | 0.802 | 0.606 | 1 | 4.90 | 0.177 | 0.102 |
+| static_global | 0.380 | 0.606 [0.583, 0.630] | 0.688 | 0.486 | 3 | 5.21 | 0.220 | 0.174 |
+| greedy_ig | 0.673 | 0.802 [0.785, 0.819] | 0.852 | 0.734 | 1 | 4.07 | 0.117 | 0.082 |
+| greedy_top5 | 0.617 | 0.807 [0.789, 0.824] | 0.853 | 0.704 | 1 | 4.10 | 0.120 | 0.073 |
+
+Every policy improves on the seeds alone. Greedy information gain improves
+R@5 over random questioning from the same candidate set by **+0.131 [+0.116,
++0.147]** (paired). The two greedy arms are indistinguishable on R@5
+(greedy_top5 minus greedy_ig: +0.005 [−0.006, +0.015]), although greedy_ig
+is ahead on R@1 (0.673 versus 0.617). Greedy information gain leads static
+by +0.080 [+0.066, +0.095].
+
+The non-adaptive floor, static_global, is the weakest policy, below random.
+Its exit fraction (0.174) is about twice that of any other policy: it often
+reaches the top 5 and then loses it. Static, which uses the same fixed order
+but only within the belief-driven candidate set, leads static_global by
++0.115 [+0.095, +0.135].
+
+### 5.3 Mechanism: incidental findings
+
+In a 30-case pilot, 13 cases reached the top 5 and finished outside it. In
+9 of the 13, the answer that caused the largest rank drop was a truthful
+"present" to a top-level organ-system question that was true only because
+of an incidental (spurious) finding (Section 4.4). To measure how much this
+matters at scale, we
+reran E1 on the same cases, seeds and random streams under the exact
+spurious semantics, in which incidental findings answer only questions about
+themselves.
+
+**Table 2.** Exact-semantics ablation, same cases as Table 1.
+
+| policy | R@1 | R@5 [95% CI] | R@10 | MRR | censored | exited |
+| --- | --- | --- | --- | --- | --- | --- |
+| random | 0.464 | 0.689 [0.668, 0.711] | 0.774 | 0.569 | 0.236 | 0.075 |
+| static | 0.554 | 0.765 [0.746, 0.784] | 0.838 | 0.650 | 0.154 | 0.080 |
+| static_global | 0.529 | 0.765 [0.745, 0.785] | 0.838 | 0.636 | 0.150 | 0.084 |
+| greedy_ig | 0.704 | 0.835 [0.819, 0.851] | 0.879 | 0.765 | 0.104 | 0.061 |
+| greedy_top5 | 0.641 | 0.827 [0.810, 0.843] | 0.871 | 0.725 | 0.112 | 0.061 |
+
+Greedy information gain improves R@5 over random by +0.146 [+0.131, +0.160]
+under exact semantics.
+
+**Table 3.** Change in R@5 from subsumed to exact semantics, paired by case.
+
+| policy | R@5 gain [95% CI] |
+| --- | --- |
+| random | +0.019 [+0.015, +0.024] |
+| static | +0.044 [+0.035, +0.053] |
+| static_global | +0.159 [+0.141, +0.177] |
+| greedy_ig | +0.034 [+0.026, +0.041] |
+| greedy_top5 | +0.020 [+0.015, +0.026] |
+
+Incidental findings hurt the non-adaptive policy far more than the adaptive
+ones. Removing their effect on broad questions raises static_global's R@5 by
+0.159, against 0.034 for greedy_ig: a ratio of 4.7 [3.8, 6.0], or a
+difference of +0.125 [+0.108, +0.143]. static_global's exit fraction falls
+from 0.174 to 0.084, in line with the other policies.
+
+The gap between static and static_global closes entirely: −0.000 [−0.015,
++0.015] under exact semantics, against +0.115 under subsumed. Under subsumed
+semantics, then, the belief-driven candidate set helps a fixed question
+order almost entirely by steering it away from broad questions that
+incidental findings can turn "present". Once that effect is removed, we
+detect no contribution from the candidate set to a fixed order, to within
+about ±0.015 R@5.
+
+Greedy information gain's lead over static is largely unaffected: +0.080
+[+0.066, +0.095] under subsumed and +0.070 [+0.056, +0.084] under exact, a
+change of −0.010 [−0.019, −0.001]. The mechanism therefore does not explain
+why greedy beats static. That advantage persists when incidental findings
+can no longer mislead broad questions.
+
+**Scope.** This is one ablation at one setting: λ = 0.15, matched noise
+(ε = 0.05, u = 0.2 in both agent and simulator), k = 3 seeds and B = 15. The
+exact semantics is not a realistic patient (Section 4.4). It is a
+counterfactual that removes one route by which incidental findings mislead,
+so these results say how much that route costs each policy at this setting.
+They do not show how the effect scales with λ, budget or noise mismatch.
+
+## 6. Limitations
 
 **Conditional independence compounds.** The model treats findings as
 independent given the disease, so every contradicted annotation multiplies

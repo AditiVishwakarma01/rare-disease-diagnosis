@@ -34,20 +34,34 @@ def episode_loglik(model, gen, case, candgen, n_questions=10):
     return total, b
 
 
-def grid_search(kb, ModelCls, CandCls, gen, cases,
-                betas=(0.001, 0.01, 0.05, 0.15),
-                epss=(0.01, 0.05, 0.10, 0.20),
-                us=(0.05, 0.10, 0.20, 0.30),
+ONTOLOGY_GRID = {"beta": (0.001, 0.01, 0.05, 0.15),
+                 "eps": (0.01, 0.05, 0.10, 0.20),
+                 "u": (0.05, 0.10, 0.20, 0.30)}
+
+# Same size and the same u values as ONTOLOGY_GRID, so E2 tunes both models
+# with the same effort. p_fa plays the role of eps; p_hit has no ontology
+# counterpart because the noisy-OR takes hit rates from annotation frequencies.
+FLAT_GRID = {"p_hit": (0.70, 0.80, 0.90, 0.95),
+             "p_fa": (0.01, 0.05, 0.10, 0.20),
+             "u": (0.05, 0.10, 0.20, 0.30)}
+
+
+def grid_search(kb, ModelCls, CandCls, gen, cases, grid=None,
                 n_questions=10, verbose=True):
+    """Returns [(mean LL per case, params dict)], best first. grid maps
+    constructor argument names to candidate values; default ONTOLOGY_GRID."""
+    grid = ONTOLOGY_GRID if grid is None else grid
+    names = list(grid)
     rows = []
-    for beta, eps, u in itertools.product(betas, epss, us):
-        model = ModelCls(kb, beta=beta, eps=eps, u=u)
+    for values in itertools.product(*(grid[n] for n in names)):
+        params = dict(zip(names, values))
+        model = ModelCls(kb, **params)
         cand = CandCls(kb, model)
         ll = sum(episode_loglik(model, gen, c, cand, n_questions)[0] for c in cases)
-        rows.append((ll / len(cases), beta, eps, u))
+        rows.append((ll / len(cases), params))
         if verbose:
-            print(f"  beta={beta:<6} eps={eps:<5} u={u:<5} mean LL {ll/len(cases):10.4f}")
-    rows.sort(reverse=True)
+            print(f"  {params} mean LL {ll/len(cases):10.4f}")
+    rows.sort(key=lambda r: r[0], reverse=True)
     return rows
 
 
