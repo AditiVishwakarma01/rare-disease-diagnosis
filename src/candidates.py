@@ -22,6 +22,23 @@ import numpy as np
 from interfaces import Asked
 
 
+def excluded_terms(ont, asked: Asked) -> set:
+    """Terms already asked or implied by earlier answers. An "absent" answer
+    rules out the whole subtree of q. A "present" answer implies every
+    ancestor of q (true-path rule). "unknown" excludes only q itself.
+
+    This is the single definition of the rule. CandidateGenerator and
+    policies.StaticGlobalPolicy both use it, so the two cannot drift."""
+    out = set()
+    for q, r in asked:
+        out.add(q)
+        if r == "absent":
+            out |= ont.sub(q)          # whole subtree ruled out
+        elif r == "present":
+            out |= ont.ancestors(q)    # implied by true-path rule
+    return out
+
+
 class CandidateGenerator:
     def __init__(self, kb, model, top_diseases=50,
                  quota=(10, 4, 3, 3), seed=20261122):
@@ -40,14 +57,7 @@ class CandidateGenerator:
         return d
 
     def _excluded(self, asked: Asked) -> set:
-        out = set()
-        for q, r in asked:
-            out.add(q)
-            if r == "absent":
-                out |= self.kb.ont.sub(q)          # whole subtree ruled out
-            elif r == "present":
-                out |= self.kb.ont.ancestors(q)    # implied by true-path rule
-        return out
+        return excluded_terms(self.kb.ont, asked)
 
     def _pool(self, b, excluded) -> list:
         k = min(self.top_diseases, self.kb.N)

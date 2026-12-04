@@ -84,3 +84,30 @@ Seed count is the real difficulty lever (lambda=0.15, 200 test cases):
 At the proposal's k=3, roughly 46% of cases are outside the top 10 after
 seeds, so there is headroom for questioning. E3's k sweep has a clean
 monotone gradient.
+
+## Simulator promotion (2026-12-03)
+tests/toy_cases.py was promoted to src/patient_simulator.py on Dec 3 and is
+now the reported simulator. The partner handoff note in "Case difficulty,
+throwaway generator" above ("Aditi's simulator must do the same") is obsolete:
+this is a solo build and src/patient_simulator.py already draws seeds from the
+true profile only.
+
+## Spurious terms and organ-system questions (2026-12-03)
+In a 30-case smoke test (budget 10), 13 cases reached the top 5 and then
+finished outside it. In 10 of the 13, the answer that caused the largest rank
+drop was a truthful "present" to a term not annotated to the true disease. 9
+of those 10 were depth-2 organ-system terms that were present only because
+spurious terms sit under them. Only 2 of 13 were "absent" answers.
+
+Measured over 200 test cases at lambda=0.15: 1.09 of 6.17 organ systems
+present per case are present only through spurious terms (pooled 17.7%), and
+54.5% of cases have at least one such system.
+
+Default semantics stay "subsumed": a patient with an incidental limb finding
+does answer yes to "any limb abnormality". PatientSimulator takes
+spurious_semantics="exact" as an E1 ablation. In the smoke test it cut exits
+from 13 to 4 and lifted static (R@10 0.70 to 0.80) and static_global (0.67 to
+0.83) much more than greedy_ig (0.80 to 0.83). So part of greedy's advantage
+over static is avoiding broad questions that incidental findings turn
+present, not general question-selection skill. Small sample: 30 cases, one
+run seed.

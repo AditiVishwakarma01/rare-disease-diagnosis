@@ -55,9 +55,18 @@ def summarize(ranks, traces=None) -> dict:
     }
     if traces:
         q = [questions_to_top5(t) for t in traces]
-        cens = [t[-1] > 5 for t in traces]
+        # Censored means the true disease NEVER reached the top 5 within the
+        # budget, the same event questions_to_top5 censors. A case that
+        # reaches the top 5 and later drops out is not censored.
+        cens = [all(r > 5 for r in t) for t in traces]
+        # Reached the top 5 at some point, then finished outside it. This is
+        # real belief-model behaviour (later answers pushing the true disease
+        # back down), not a metrics artifact, so it is reported as its own
+        # column. Censored and exited are disjoint.
+        exited = [any(r <= 5 for r in t) and t[-1] > 5 for t in traces]
         out["questions_to_top5"] = float(np.mean(q))
         out["top5_censored_frac"] = float(np.mean(cens))
+        out["top5_exit_frac"] = float(np.mean(exited))
     return out
 
 
