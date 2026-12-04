@@ -70,7 +70,7 @@ Each script writes `results/<experiment>_<split>.json`. The default split is `de
 
 Development pilots only (30 cases, 2 run seeds, 10 simulations, depth 2, budget 5 questions), from `results/mcts_dev_fastcand.json`:
 
-- MCTS chose a different first question from greedy information gain in 57 of 60 episodes, and a different question on 283 of 300 steps overall.
+- MCTS chose a different first question from greedy information gain in 57 of 60 episodes, and a different question on 278 of 300 steps overall. (An earlier count of 283 could not be reproduced. 278 comes from replaying every recorded MCTS state in `experiments/run_e4c_dev_pilot.py`, where the replay chose the recorded question on all 300 steps.)
 - Averaged over cases it needed 0.33 more questions than greedy to reach the top five (95% interval 0.03 to 0.72). It tied greedy on 24 of 30 cases, needed more questions on 5 and fewer on 1.
 
 This is a small, low-budget setting, so it does not show whether deeper search helps. The runs above were not repeated at depth 3 with 100 to 200 simulations.
