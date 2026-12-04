@@ -1,0 +1,78 @@
+{
+  "purpose": "development-only u sensitivity check; not test evaluation",
+  "seed": 20261205,
+  "n_cases": 30,
+  "n_questions_per_case": 10,
+  "development_diseases": 1900,
+  "held_out_test_diseases_not_used": 4435,
+  "fixed_parameters": {
+    "beta": 0.01,
+    "eps": 0.05
+  },
+  "u_values": [
+    0.1,
+    0.2,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.6
+  ],
+  "best": {
+    "beta": 0.01,
+    "eps": 0.05,
+    "u": 0.3,
+    "mean_predictive_loglik": -9.625183524776306
+  },
+  "all_results": [
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.3,
+      "mean_predictive_loglik": -9.625183524776306
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.2,
+      "mean_predictive_loglik": -9.666201396878286
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.35,
+      "mean_predictive_loglik": -9.820096201822974
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.4,
+      "mean_predictive_loglik": -10.258892819544451
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.1,
+      "mean_predictive_loglik": -10.52739360130749
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.45,
+      "mean_predictive_loglik": -10.577688872539174
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.5,
+      "mean_predictive_loglik": -11.027915996840024
+    },
+    {
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.6,
+      "mean_predictive_loglik": -12.297450476330406
+    }
+  ]
+}

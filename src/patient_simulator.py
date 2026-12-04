@@ -1,54 +1,42 @@
-"""Patient simulator used for every reported result.
+"""Simulate patient cases from disease annotations.
 
-A case is built in four steps:
-  1. Sample each annotation of the true disease with its HPO frequency.
-  2. Close the sampled set under ancestors (the true-path rule). This is the
-     only place closure is applied. Disease profiles in the belief model are
-     not closed.
-  3. Add spurious terms: Poisson(lambda * number of directly sampled terms)
-     random terms, each closed under ancestors.
-  4. Draw seeds from the true, ancestor-closed profile.
+For each case, sample annotations using their HPO frequencies, close the
+true findings under ancestors, add Poisson-distributed spurious terms, and
+draw initial seeds from the true profile. Questions are answered against the
+full profile, with non-assessment rate ``u`` and flip rate ``eps``.
 
-Answers to questions come from the full set S, spurious terms included, with
-non-assessment at rate u and a symmetric flip at rate eps.
+With ``spurious_semantics="subsumed"``, spurious terms are also closed under
+ancestors. With ``"exact"``, each spurious term is present only when queried
+by its own ID; this setting is used for an E1 ablation. Seeds come from the
+true profile, while later answers can include spurious findings.
 
-Why seeds come from the true profile only: spurious terms stay in S and
-still drive answers to questions, which is where a clinician would meet
-them. An earlier version drew seeds from the corrupted set. At lambda=0.15
-only 55% of seeds came from the real profile and seed-only recall@10 fell to
-0.20, so the task was hard because the evidence was fabricated, not because
-diagnosis is hard.
-
-Spurious-term semantics (spurious_semantics):
-  "subsumed" (default)  spurious terms are closed under ancestors and answer
-                        through sub(q) like real findings. A patient with an
-                        incidental limb finding answers yes to "any limb
-                        abnormality". This is the faithful setting.
-  "exact"               spurious terms are not closed, and a spurious term
-                        answers "present" only when asked about by its own id.
-                        The true profile still answers through sub(q). This is
-                        an E1 ablation only: it measures how much of greedy's
-                        advantage over static comes from avoiding broad
-                        questions that incidental findings turn present.
-Closure consumes no random draws, so both settings produce the same diseases,
-seeds and noise draws for the same seed.
-
-This is deliberately NOT the agent's model. It samples from annotation
-frequencies, closes under ancestors, adds spurious terms, and uses its own
-noise rates. The agent's assumed eps and u are fitted separately (fit.py).
+The simulator uses annotation frequencies and its own noise settings. It is
+separate from the agent's observation model, whose parameters are fitted
+independently.
 """
 import numpy as np
 
 
 class Case:
-    __slots__ = ("d", "disease_id", "S", "S_true", "seeds")
+    __slots__ = (
+        "d",
+        "disease_id",
+        "S",
+        "S_true",
+        "seeds",
+        "n_spurious_draws",
+        "spurious_exposure",
+    )
 
-    def __init__(self, d, disease_id, S, seeds, S_true=None):
+    def __init__(self, d, disease_id, S, seeds, S_true=None,  n_spurious_draws=0, spurious_exposure=0):
         self.d = d                  # belief index of the true disease
         self.disease_id = disease_id
         self.S = S                  # full phenotype set, spurious included, ancestor-closed
-        self.S_true = S_true if S_true is not None else S   # true profile only, ancestor-closed
+        # true profile only, ancestor-closed
+        self.S_true = S_true if S_true is not None else S
         self.seeds = seeds
+        self.n_spurious_draws = int(n_spurious_draws)
+        self.spurious_exposure = int(spurious_exposure)
 
 
 class PatientSimulator:
@@ -59,7 +47,8 @@ class PatientSimulator:
                              f"got {spurious_semantics!r}")
         self.kb = kb
         self.spurious_semantics = spurious_semantics
-        self.lam = lam              # spurious term rate (fraction of directly sampled terms)
+        # spurious term rate (fraction of directly sampled terms)
+        self.lam = lam
         self.eps = eps              # answer flip rate
         self.u = u                  # non-assessment rate
         self.n_seeds = n_seeds
@@ -89,7 +78,8 @@ class PatientSimulator:
         # annotations, not the ancestor-closed set. Closure roughly triples
         # the set in a 20k-term DAG, so scaling lambda by |S_real| would make
         # a nominal 15% noise rate add ~17 unrelated findings.
-        n_spur = rng.poisson(self.lam * max(len(S), 1))
+        spurious_exposure = max(len(S), 1)
+        n_spur = rng.poisson(self.lam * spurious_exposure)
         S_all = set(S_real)
         if n_spur:
             pool = self.kb.term_order
@@ -100,8 +90,17 @@ class PatientSimulator:
         # Seeds come from the TRUE profile only. See the module docstring.
         pool = sorted(S_real & set(self.kb.term_order))
         k = min(self.n_seeds, len(pool))
-        seeds = [pool[i] for i in rng.choice(len(pool), k, replace=False)] if k else []
-        return Case(d, did, S_all, seeds, S_true=S_real)
+        seeds = [pool[i]
+                 for i in rng.choice(len(pool), k, replace=False)] if k else []
+        return Case(
+            d,
+            did,
+            S_all,
+            seeds,
+            S_true=S_real,
+            n_spurious_draws=n_spur,
+            spurious_exposure=spurious_exposure,
+        )
 
     def answer(self, case: Case, q: str, rng=None) -> str:
         rng = self.rng if rng is None else rng
@@ -124,22 +123,10 @@ class PatientSimulator:
         return [self.case(int(i), rng=rng) for i in idx]
 
     def validate(self, disease_idx, n=500, n_questions=40, seed=0):
-        """Generate n cases, ask each n_questions questions, and compare the
-        realised noise against the configured settings.
+        """Check realised non-assessment, flip and spurious-term rates.
 
-        Questions are half drawn from the case's own S (true answer present)
-        and half uniformly from all terms (true answer almost always absent),
-        so both branches of the flip are exercised. The true answer is
-        recomputed here independently of answer() and compared with what
-        answer() returned.
-
-        Realised u = unknowns / all answers.
-        Realised eps = answers that disagree with the truth / non-unknown answers.
-        Spurious terms = terms in S that are not in the true closed profile.
-
-        validate() uses its own generator, seeded by `seed`, and never touches
-        self.rng. Calling it before sample() does not change which cases
-        sample() returns afterwards.
+        Questions are sampled from both present and mostly-absent terms. The
+        method uses a separate RNG, so it does not change future samples.
         """
         rng = np.random.default_rng(seed)
         cases = self.sample(disease_idx, n, rng=rng)
@@ -155,8 +142,10 @@ class PatientSimulator:
 
             own = sorted(c.S & term_set)
             n_own = min(n_questions // 2, len(own))
-            qs = [own[i] for i in rng.choice(len(own), n_own, replace=False)] if n_own else []
-            qs += [terms[i] for i in rng.integers(0, len(terms), n_questions - n_own)]
+            qs = [own[i] for i in rng.choice(
+                len(own), n_own, replace=False)] if n_own else []
+            qs += [terms[i]
+                   for i in rng.integers(0, len(terms), n_questions - n_own)]
             for q in qs:
                 sub = self.kb.ont.sub(q)
                 if self.spurious_semantics == "subsumed":
@@ -171,6 +160,19 @@ class PatientSimulator:
                 else:
                     n_known += 1
                     n_flip += (r != truth)
+        total_spurious_draws = sum(
+            c.n_spurious_draws for c in cases
+        )
+
+        total_spurious_exposure = sum(
+            c.spurious_exposure for c in cases
+        )
+
+        lambda_realised = (
+            total_spurious_draws / total_spurious_exposure
+            if total_spurious_exposure
+            else float("nan")
+        )
 
         total_seeds = sum(n_seeds)
         return {
@@ -186,4 +188,7 @@ class PatientSimulator:
             "eps_realised": n_flip / n_known if n_known else float("nan"),
             "lambda_configured": self.lam,
             "spurious_semantics": self.spurious_semantics,
+            "lambda_realised": float(lambda_realised),
+            "spurious_draws_total": int(total_spurious_draws),
+            "spurious_exposure_total": int(total_spurious_exposure),
         }

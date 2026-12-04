@@ -1,0 +1,4028 @@
+{
+ "config": {
+  "budget": 5,
+  "k": 20,
+  "run_seeds": [
+   20261204
+  ],
+  "n_cases": 30,
+  "model": "BayesianBeliefModel",
+  "model_params": {
+   "beta": 0.01,
+   "eps": 0.05,
+   "u": 0.3
+  },
+  "sim_params": {
+   "lam": 0.15,
+   "eps": 0.05,
+   "u": 0.2,
+   "n_seeds": 3
+  },
+  "split": "development",
+  "purpose": "exploratory pilot using dev-fitted parameters; not held-out evaluation",
+  "parameter_fit_file": "results/fitted_params_dev.json",
+  "parameter_fit_cases": 30,
+  "mcts_simulations": 30,
+  "mcts_depth": 2
+ },
+ "summary": {
+  "random": {
+   "n": 30,
+   "recall@1": 0.26666666666666666,
+   "recall@5": 0.5333333333333333,
+   "recall@10": 0.6333333333333333,
+   "mrr": 0.39116024763507246,
+   "median_rank": 4.75,
+   "questions_to_top5": 2.2,
+   "top5_censored_frac": 0.3,
+   "top5_exit_frac": 0.16666666666666666,
+   "seed_only_recall@10": 0.5333333333333333
+  },
+  "greedy_ig": {
+   "n": 30,
+   "recall@1": 0.36666666666666664,
+   "recall@5": 0.7333333333333333,
+   "recall@10": 0.8333333333333334,
+   "mrr": 0.5119974094078483,
+   "median_rank": 3.0,
+   "questions_to_top5": 2.0,
+   "top5_censored_frac": 0.2,
+   "top5_exit_frac": 0.06666666666666667,
+   "seed_only_recall@10": 0.5333333333333333
+  },
+  "mcts": {
+   "n": 30,
+   "recall@1": 0.3,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.8,
+   "mrr": 0.4583232475892322,
+   "median_rank": 3.25,
+   "questions_to_top5": 2.066666666666667,
+   "top5_censored_frac": 0.2,
+   "top5_exit_frac": 0.13333333333333333,
+   "seed_only_recall@10": 0.5333333333333333
+  }
+ },
+ "episodes": [
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 0,
+   "disease_idx": 1825,
+   "disease_id": "OMIM:300896",
+   "seeds": [
+    "HP:0001324",
+    "HP:0000277",
+    "HP:0000556"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0025267",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0001978",
+     "unknown"
+    ],
+    [
+     "HP:0002683",
+     "absent"
+    ],
+    [
+     "HP:0002359",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    4.0,
+    4.0,
+    3.0,
+    3.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 1,
+   "disease_idx": 2140,
+   "disease_id": "OMIM:600721",
+   "seeds": [
+    "HP:0000478",
+    "HP:0011198",
+    "HP:0000152"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000750",
+     "unknown"
+    ],
+    [
+     "HP:0001305",
+     "unknown"
+    ],
+    [
+     "HP:0100490",
+     "absent"
+    ],
+    [
+     "HP:0010044",
+     "absent"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    58.0,
+    58.0,
+    58.0,
+    58.0,
+    58.0,
+    25.0
+   ],
+   "final_rank": 25.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 2,
+   "disease_idx": 2772,
+   "disease_id": "OMIM:609141",
+   "seeds": [
+    "HP:0004298",
+    "HP:0000023",
+    "HP:0011488"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002058",
+     "absent"
+    ],
+    [
+     "HP:0000951",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0030680",
+     "absent"
+    ],
+    [
+     "HP:0001939",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    8.0
+   ],
+   "final_rank": 8.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 3,
+   "disease_idx": 5391,
+   "disease_id": "OMIM:619083",
+   "seeds": [
+    "HP:0001344",
+    "HP:0002031",
+    "HP:0000750"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0001097",
+     "absent"
+    ],
+    [
+     "HP:0000708",
+     "unknown"
+    ],
+    [
+     "HP:0001250",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    2.0,
+    147.0,
+    147.0,
+    147.0,
+    49.0,
+    33.0
+   ],
+   "final_rank": 33.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 4,
+   "disease_idx": 5312,
+   "disease_id": "OMIM:618918",
+   "seeds": [
+    "HP:0001018",
+    "HP:0001155",
+    "HP:0031703"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001305",
+     "unknown"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0000369",
+     "absent"
+    ],
+    [
+     "HP:0030680",
+     "present"
+    ],
+    [
+     "HP:0009638",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    5.0,
+    13.0,
+    5.0,
+    54.0,
+    53.0
+   ],
+   "final_rank": 53.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 5,
+   "disease_idx": 1155,
+   "disease_id": "OMIM:240800",
+   "seeds": [
+    "HP:0000486",
+    "HP:0000496",
+    "HP:0000549"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000377",
+     "absent"
+    ],
+    [
+     "HP:0000639",
+     "absent"
+    ],
+    [
+     "HP:0002375",
+     "absent"
+    ],
+    [
+     "HP:0011003",
+     "absent"
+    ],
+    [
+     "HP:0009098",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    500.5,
+    338.0,
+    214.0,
+    212.5,
+    210.5,
+    209.5
+   ],
+   "final_rank": 209.5
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 6,
+   "disease_idx": 4985,
+   "disease_id": "OMIM:618240",
+   "seeds": [
+    "HP:0000707",
+    "HP:0030085",
+    "HP:0008972"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0003128",
+     "present"
+    ],
+    [
+     "HP:0011923",
+     "present"
+    ],
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0001324",
+     "absent"
+    ],
+    [
+     "HP:0007209",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    28.0,
+    16.0,
+    7.0,
+    6.0,
+    3.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 7,
+   "disease_idx": 1217,
+   "disease_id": "OMIM:245660",
+   "seeds": [
+    "HP:0001597",
+    "HP:0008390",
+    "HP:0001608"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0100022",
+     "absent"
+    ],
+    [
+     "HP:0001871",
+     "absent"
+    ],
+    [
+     "HP:0010034",
+     "absent"
+    ],
+    [
+     "HP:0000707",
+     "absent"
+    ],
+    [
+     "HP:0009577",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 8,
+   "disease_idx": 557,
+   "disease_id": "OMIM:175700",
+   "seeds": [
+    "HP:0001172",
+    "HP:0100689",
+    "HP:0002007"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001159",
+     "present"
+    ],
+    [
+     "HP:0010034",
+     "absent"
+    ],
+    [
+     "HP:0000377",
+     "absent"
+    ],
+    [
+     "HP:0011304",
+     "present"
+    ],
+    [
+     "HP:0004220",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 9,
+   "disease_idx": 2021,
+   "disease_id": "OMIM:310468",
+   "seeds": [
+    "HP:0005576",
+    "HP:0030760",
+    "HP:0000092"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001043",
+     "absent"
+    ],
+    [
+     "HP:0000103",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0001349",
+     "absent"
+    ],
+    [
+     "HP:0012579",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    4.5,
+    4.5,
+    3.0,
+    4.5,
+    4.5,
+    4.5
+   ],
+   "final_rank": 4.5
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 10,
+   "disease_idx": 8,
+   "disease_id": "OMIM:101800",
+   "seeds": [
+    "HP:0004322",
+    "HP:0002813",
+    "HP:0003312"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002644",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0040289",
+     "absent"
+    ],
+    [
+     "HP:0000270",
+     "unknown"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    63.0,
+    18.0,
+    2.0,
+    2.0,
+    2.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 11,
+   "disease_idx": 5178,
+   "disease_id": "OMIM:618652",
+   "seeds": [
+    "HP:0001671",
+    "HP:0000589",
+    "HP:0002597"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001978",
+     "absent"
+    ],
+    [
+     "HP:0034665",
+     "absent"
+    ],
+    [
+     "HP:0010628",
+     "absent"
+    ],
+    [
+     "HP:0033379",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    15.0,
+    15.0,
+    15.0,
+    15.0,
+    14.0,
+    14.0
+   ],
+   "final_rank": 14.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 12,
+   "disease_idx": 3935,
+   "disease_id": "OMIM:615387",
+   "seeds": [
+    "HP:0000951",
+    "HP:0002205",
+    "HP:0032170"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0010034",
+     "absent"
+    ],
+    [
+     "HP:0025406",
+     "absent"
+    ],
+    [
+     "HP:0002240",
+     "present"
+    ],
+    [
+     "HP:0000388",
+     "present"
+    ],
+    [
+     "HP:0030388",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    5.0,
+    5.0,
+    4.0,
+    3.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 13,
+   "disease_idx": 5421,
+   "disease_id": "OMIM:619141",
+   "seeds": [
+    "HP:0010546",
+    "HP:0002380",
+    "HP:0002167"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0030890",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0001324",
+     "unknown"
+    ],
+    [
+     "HP:0001250",
+     "absent"
+    ],
+    [
+     "HP:0003090",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    8.5,
+    8.5,
+    6.5,
+    6.5,
+    4.0,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 14,
+   "disease_idx": 3848,
+   "disease_id": "OMIM:615120",
+   "seeds": [
+    "HP:0000152",
+    "HP:0030319",
+    "HP:0000774"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001699",
+     "absent"
+    ],
+    [
+     "HP:0010034",
+     "absent"
+    ],
+    [
+     "HP:0000252",
+     "unknown"
+    ],
+    [
+     "HP:0034392",
+     "absent"
+    ],
+    [
+     "HP:0000232",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 15,
+   "disease_idx": 2993,
+   "disease_id": "OMIM:611182",
+   "seeds": [
+    "HP:0000492",
+    "HP:0034337",
+    "HP:0009473"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001507",
+     "absent"
+    ],
+    [
+     "HP:0009640",
+     "absent"
+    ],
+    [
+     "HP:0004227",
+     "present"
+    ],
+    [
+     "HP:0004209",
+     "absent"
+    ],
+    [
+     "HP:0000598",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    7.0,
+    7.0,
+    8.0,
+    7.0,
+    23.0
+   ],
+   "final_rank": 23.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 16,
+   "disease_idx": 4916,
+   "disease_id": "OMIM:618114",
+   "seeds": [
+    "HP:0001948",
+    "HP:0200114",
+    "HP:0000818"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0004220",
+     "absent"
+    ],
+    [
+     "HP:0000848",
+     "absent"
+    ],
+    [
+     "HP:0100490",
+     "absent"
+    ],
+    [
+     "HP:0000822",
+     "present"
+    ],
+    [
+     "HP:0004325",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    3.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 17,
+   "disease_idx": 6329,
+   "disease_id": "OMIM:621587",
+   "seeds": [
+    "HP:0000798",
+    "HP:0000512",
+    "HP:0001626"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0001871",
+     "present"
+    ],
+    [
+     "HP:0012521",
+     "absent"
+    ],
+    [
+     "HP:0000496",
+     "absent"
+    ],
+    [
+     "HP:0030680",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    8.0,
+    142.0,
+    141.0,
+    96.0,
+    36.0
+   ],
+   "final_rank": 36.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 18,
+   "disease_idx": 5548,
+   "disease_id": "OMIM:619420",
+   "seeds": [
+    "HP:0006956",
+    "HP:0000924",
+    "HP:0004322"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000750",
+     "absent"
+    ],
+    [
+     "HP:0001591",
+     "absent"
+    ],
+    [
+     "HP:0001788",
+     "absent"
+    ],
+    [
+     "HP:0000508",
+     "absent"
+    ],
+    [
+     "HP:0006536",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 19,
+   "disease_idx": 326,
+   "disease_id": "OMIM:145900",
+   "seeds": [
+    "HP:0001765",
+    "HP:0010674",
+    "HP:0011096"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001270",
+     "unknown"
+    ],
+    [
+     "HP:0002910",
+     "absent"
+    ],
+    [
+     "HP:0012531",
+     "absent"
+    ],
+    [
+     "HP:0012378",
+     "present"
+    ],
+    [
+     "HP:0003383",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 20,
+   "disease_idx": 898,
+   "disease_id": "OMIM:215250",
+   "seeds": [
+    "HP:0001939",
+    "HP:0000924",
+    "HP:0003330"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0000518",
+     "absent"
+    ],
+    [
+     "HP:0001622",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0009185",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    232.5,
+    180.0,
+    167.5,
+    165.5,
+    165.5,
+    164.5
+   ],
+   "final_rank": 164.5
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 21,
+   "disease_idx": 2952,
+   "disease_id": "OMIM:610758",
+   "seeds": [
+    "HP:0000252",
+    "HP:0001155",
+    "HP:0001181"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0031058",
+     "absent"
+    ],
+    [
+     "HP:0010035",
+     "absent"
+    ],
+    [
+     "HP:0004220",
+     "absent"
+    ],
+    [
+     "HP:0000377",
+     "present"
+    ],
+    [
+     "HP:0012531",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    3.5,
+    3.5,
+    3.5,
+    3.5,
+    1.5,
+    1.5
+   ],
+   "final_rank": 1.5
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 22,
+   "disease_idx": 4971,
+   "disease_id": "OMIM:618224",
+   "seeds": [
+    "HP:0001347",
+    "HP:0003011",
+    "HP:0001438"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000612",
+     "absent"
+    ],
+    [
+     "HP:0012378",
+     "absent"
+    ],
+    [
+     "HP:0000496",
+     "absent"
+    ],
+    [
+     "HP:0002240",
+     "present"
+    ],
+    [
+     "HP:0006543",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    44.0,
+    43.0,
+    42.0,
+    24.0,
+    22.5,
+    22.5
+   ],
+   "final_rank": 22.5
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 23,
+   "disease_idx": 4316,
+   "disease_id": "OMIM:616413",
+   "seeds": [
+    "HP:0002011",
+    "HP:0012443",
+    "HP:0001266"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0004220",
+     "absent"
+    ],
+    [
+     "HP:0002151",
+     "absent"
+    ],
+    [
+     "HP:0001611",
+     "absent"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    29.5,
+    8.0,
+    8.0,
+    7.0,
+    7.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 24,
+   "disease_idx": 4820,
+   "disease_id": "OMIM:617871",
+   "seeds": [
+    "HP:0008046",
+    "HP:0007843",
+    "HP:0000587"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000556",
+     "unknown"
+    ],
+    [
+     "HP:0002014",
+     "absent"
+    ],
+    [
+     "HP:0000510",
+     "absent"
+    ],
+    [
+     "HP:0025406",
+     "unknown"
+    ],
+    [
+     "HP:0000546",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    13.5,
+    13.5,
+    13.5,
+    7.0,
+    7.0,
+    10.0
+   ],
+   "final_rank": 10.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 25,
+   "disease_idx": 1836,
+   "disease_id": "OMIM:300942",
+   "seeds": [
+    "HP:0000234",
+    "HP:0000864",
+    "HP:0040075"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000821",
+     "absent"
+    ],
+    [
+     "HP:0000830",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0012378",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    27.0,
+    13.0,
+    3.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 26,
+   "disease_idx": 4826,
+   "disease_id": "OMIM:617883",
+   "seeds": [
+    "HP:0030084",
+    "HP:0002977",
+    "HP:0008050"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0011968",
+     "unknown"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0000252",
+     "unknown"
+    ],
+    [
+     "HP:0004993",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    51.0,
+    51.0,
+    28.0,
+    28.0,
+    27.0,
+    15.0
+   ],
+   "final_rank": 15.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 27,
+   "disease_idx": 2960,
+   "disease_id": "OMIM:610829",
+   "seeds": [
+    "HP:0012443",
+    "HP:0011355",
+    "HP:0000492"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0009162",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0007024",
+     "present"
+    ],
+    [
+     "HP:0001609",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    178.0,
+    177.0,
+    114.0,
+    114.0,
+    112.0,
+    132.0
+   ],
+   "final_rank": 132.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 28,
+   "disease_idx": 3215,
+   "disease_id": "OMIM:613011",
+   "seeds": [
+    "HP:0003271",
+    "HP:0000152",
+    "HP:0002664"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0005372",
+     "unknown"
+    ],
+    [
+     "HP:0001271",
+     "unknown"
+    ],
+    [
+     "HP:0001507",
+     "absent"
+    ],
+    [
+     "HP:0031268",
+     "absent"
+    ],
+    [
+     "HP:0002719",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    16.0,
+    16.0,
+    16.0,
+    6.0,
+    5.0,
+    5.0
+   ],
+   "final_rank": 5.0
+  },
+  {
+   "policy": "random",
+   "run_seed": 20261204,
+   "case_idx": 29,
+   "disease_idx": 5709,
+   "disease_id": "OMIM:619775",
+   "seeds": [
+    "HP:0001270",
+    "HP:0000348",
+    "HP:0001155"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0031936",
+     "absent"
+    ],
+    [
+     "HP:0005617",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    37.0,
+    29.0,
+    16.0,
+    7.0,
+    7.0,
+    7.0
+   ],
+   "final_rank": 7.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 0,
+   "disease_idx": 1825,
+   "disease_id": "OMIM:300896",
+   "seeds": [
+    "HP:0001324",
+    "HP:0000277",
+    "HP:0000556"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0002011",
+     "present"
+    ],
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001595",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    4.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 1,
+   "disease_idx": 2140,
+   "disease_id": "OMIM:600721",
+   "seeds": [
+    "HP:0000478",
+    "HP:0011198",
+    "HP:0000152"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001250",
+     "unknown"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    58.0,
+    58.0,
+    58.0,
+    39.0,
+    18.0,
+    10.0
+   ],
+   "final_rank": 10.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 2,
+   "disease_idx": 2772,
+   "disease_id": "OMIM:609141",
+   "seeds": [
+    "HP:0004298",
+    "HP:0000023",
+    "HP:0011488"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0012758",
+     "absent"
+    ],
+    [
+     "HP:0000951",
+     "absent"
+    ],
+    [
+     "HP:0001507",
+     "absent"
+    ],
+    [
+     "HP:0000505",
+     "present"
+    ],
+    [
+     "HP:0009918",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 3,
+   "disease_idx": 5391,
+   "disease_id": "OMIM:619083",
+   "seeds": [
+    "HP:0001344",
+    "HP:0002031",
+    "HP:0000750"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0002011",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    2.0,
+    99.0,
+    35.0,
+    35.0,
+    16.0,
+    15.0
+   ],
+   "final_rank": 15.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 4,
+   "disease_idx": 5312,
+   "disease_id": "OMIM:618918",
+   "seeds": [
+    "HP:0001018",
+    "HP:0001155",
+    "HP:0031703"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0100022",
+     "present"
+    ],
+    [
+     "HP:0002795",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    5.0,
+    13.0,
+    22.0,
+    9.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 5,
+   "disease_idx": 1155,
+   "disease_id": "OMIM:240800",
+   "seeds": [
+    "HP:0000486",
+    "HP:0000496",
+    "HP:0000549"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0100022",
+     "present"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0001251",
+     "absent"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    500.5,
+    268.5,
+    162.5,
+    230.0,
+    247.0,
+    116.0
+   ],
+   "final_rank": 116.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 6,
+   "disease_idx": 4985,
+   "disease_id": "OMIM:618240",
+   "seeds": [
+    "HP:0000707",
+    "HP:0030085",
+    "HP:0008972"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002490",
+     "present"
+    ],
+    [
+     "HP:0011923",
+     "present"
+    ],
+    [
+     "HP:0003128",
+     "absent"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0008347",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    28.0,
+    27.0,
+    16.0,
+    14.0,
+    9.0,
+    6.0
+   ],
+   "final_rank": 6.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 7,
+   "disease_idx": 1217,
+   "disease_id": "OMIM:245660",
+   "seeds": [
+    "HP:0001597",
+    "HP:0008390",
+    "HP:0001608"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0040064",
+     "absent"
+    ],
+    [
+     "HP:0008404",
+     "present"
+    ],
+    [
+     "HP:0034363",
+     "present"
+    ],
+    [
+     "HP:0006297",
+     "present"
+    ],
+    [
+     "HP:0001615",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 8,
+   "disease_idx": 557,
+   "disease_id": "OMIM:175700",
+   "seeds": [
+    "HP:0001172",
+    "HP:0100689",
+    "HP:0002007"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0030680",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0000563",
+     "present"
+    ],
+    [
+     "HP:0001507",
+     "absent"
+    ],
+    [
+     "HP:0002465",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 9,
+   "disease_idx": 2021,
+   "disease_id": "OMIM:310468",
+   "seeds": [
+    "HP:0005576",
+    "HP:0030760",
+    "HP:0000092"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001939",
+     "present"
+    ],
+    [
+     "HP:0000924",
+     "absent"
+    ],
+    [
+     "HP:0000090",
+     "present"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0003774",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    4.5,
+    2.5,
+    1.0,
+    5.0,
+    4.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 10,
+   "disease_idx": 8,
+   "disease_id": "OMIM:101800",
+   "seeds": [
+    "HP:0004322",
+    "HP:0002813",
+    "HP:0003312"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0003026",
+     "present"
+    ],
+    [
+     "HP:0011927",
+     "present"
+    ],
+    [
+     "HP:0009826",
+     "absent"
+    ],
+    [
+     "HP:0006487",
+     "unknown"
+    ],
+    [
+     "HP:0002979",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    63.0,
+    28.0,
+    13.0,
+    6.0,
+    6.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 11,
+   "disease_idx": 5178,
+   "disease_id": "OMIM:618652",
+   "seeds": [
+    "HP:0001671",
+    "HP:0000589",
+    "HP:0002597"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0000078",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0000164",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    15.0,
+    15.0,
+    10.0,
+    6.0,
+    3.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 12,
+   "disease_idx": 3935,
+   "disease_id": "OMIM:615387",
+   "seeds": [
+    "HP:0000951",
+    "HP:0002205",
+    "HP:0032170"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0004313",
+     "absent"
+    ],
+    [
+     "HP:0012758",
+     "absent"
+    ],
+    [
+     "HP:0002240",
+     "present"
+    ],
+    [
+     "HP:0002014",
+     "present"
+    ],
+    [
+     "HP:0001875",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 13,
+   "disease_idx": 5421,
+   "disease_id": "OMIM:619141",
+   "seeds": [
+    "HP:0010546",
+    "HP:0002380",
+    "HP:0002167"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001251",
+     "absent"
+    ],
+    [
+     "HP:0001324",
+     "unknown"
+    ],
+    [
+     "HP:0000153",
+     "absent"
+    ],
+    [
+     "HP:0002463",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    8.5,
+    5.0,
+    2.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 14,
+   "disease_idx": 3848,
+   "disease_id": "OMIM:615120",
+   "seeds": [
+    "HP:0000152",
+    "HP:0030319",
+    "HP:0000774"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0003808",
+     "absent"
+    ],
+    [
+     "HP:0001324",
+     "present"
+    ],
+    [
+     "HP:0000478",
+     "unknown"
+    ],
+    [
+     "HP:0000508",
+     "present"
+    ],
+    [
+     "HP:0003403",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 15,
+   "disease_idx": 2993,
+   "disease_id": "OMIM:611182",
+   "seeds": [
+    "HP:0000492",
+    "HP:0034337",
+    "HP:0009473"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0001270",
+     "present"
+    ],
+    [
+     "HP:0031936",
+     "absent"
+    ],
+    [
+     "HP:0002194",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    10.0,
+    7.0,
+    72.0
+   ],
+   "final_rank": 72.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 16,
+   "disease_idx": 4916,
+   "disease_id": "OMIM:618114",
+   "seeds": [
+    "HP:0001948",
+    "HP:0200114",
+    "HP:0000818"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002900",
+     "present"
+    ],
+    [
+     "HP:0000822",
+     "present"
+    ],
+    [
+     "HP:0004319",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0003351",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    3.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 17,
+   "disease_idx": 6329,
+   "disease_id": "OMIM:621587",
+   "seeds": [
+    "HP:0000798",
+    "HP:0000512",
+    "HP:0001626"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001939",
+     "present"
+    ],
+    [
+     "HP:0000271",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0001744",
+     "absent"
+    ],
+    [
+     "HP:0000505",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    8.0,
+    4.0,
+    2.0,
+    2.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 18,
+   "disease_idx": 5548,
+   "disease_id": "OMIM:619420",
+   "seeds": [
+    "HP:0006956",
+    "HP:0000924",
+    "HP:0004322"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "present"
+    ],
+    [
+     "HP:0001276",
+     "present"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    3.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0
+   ],
+   "final_rank": 5.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 19,
+   "disease_idx": 326,
+   "disease_id": "OMIM:145900",
+   "seeds": [
+    "HP:0001765",
+    "HP:0010674",
+    "HP:0011096"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001324",
+     "unknown"
+    ],
+    [
+     "HP:0002460",
+     "present"
+    ],
+    [
+     "HP:0010831",
+     "present"
+    ],
+    [
+     "HP:0030175",
+     "absent"
+    ],
+    [
+     "HP:0006858",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 20,
+   "disease_idx": 898,
+   "disease_id": "OMIM:215250",
+   "seeds": [
+    "HP:0001939",
+    "HP:0000924",
+    "HP:0003330"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000271",
+     "absent"
+    ],
+    [
+     "HP:0004349",
+     "present"
+    ],
+    [
+     "HP:0002814",
+     "absent"
+    ],
+    [
+     "HP:0000938",
+     "unknown"
+    ],
+    [
+     "HP:0001941",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    232.5,
+    92.0,
+    69.0,
+    44.0,
+    44.0,
+    31.0
+   ],
+   "final_rank": 31.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 21,
+   "disease_idx": 2952,
+   "disease_id": "OMIM:610758",
+   "seeds": [
+    "HP:0000252",
+    "HP:0001155",
+    "HP:0001181"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0100022",
+     "present"
+    ],
+    [
+     "HP:0011968",
+     "absent"
+    ],
+    [
+     "HP:0001276",
+     "present"
+    ],
+    [
+     "HP:0002536",
+     "present"
+    ],
+    [
+     "HP:0001371",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    3.5,
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 22,
+   "disease_idx": 4971,
+   "disease_id": "OMIM:618224",
+   "seeds": [
+    "HP:0001347",
+    "HP:0003011",
+    "HP:0001438"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000271",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "present"
+    ],
+    [
+     "HP:0001941",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001324",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    44.0,
+    19.5,
+    17.0,
+    49.0,
+    15.0,
+    10.0
+   ],
+   "final_rank": 10.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 23,
+   "disease_idx": 4316,
+   "disease_id": "OMIM:616413",
+   "seeds": [
+    "HP:0002011",
+    "HP:0012443",
+    "HP:0001266"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0001288",
+     "absent"
+    ],
+    [
+     "HP:0001250",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    29.5,
+    5.0,
+    3.0,
+    3.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 24,
+   "disease_idx": 4820,
+   "disease_id": "OMIM:617871",
+   "seeds": [
+    "HP:0008046",
+    "HP:0007843",
+    "HP:0000587"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001123",
+     "unknown"
+    ],
+    [
+     "HP:0001133",
+     "absent"
+    ],
+    [
+     "HP:0007663",
+     "absent"
+    ],
+    [
+     "HP:0000662",
+     "unknown"
+    ],
+    [
+     "HP:0000505",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    13.5,
+    13.5,
+    7.0,
+    6.0,
+    6.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 25,
+   "disease_idx": 1836,
+   "disease_id": "OMIM:300942",
+   "seeds": [
+    "HP:0000234",
+    "HP:0000864",
+    "HP:0040075"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001626",
+     "present"
+    ],
+    [
+     "HP:0005922",
+     "absent"
+    ],
+    [
+     "HP:0030680",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    27.0,
+    12.0,
+    9.0,
+    4.0,
+    3.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 26,
+   "disease_idx": 4826,
+   "disease_id": "OMIM:617883",
+   "seeds": [
+    "HP:0030084",
+    "HP:0002977",
+    "HP:0008050"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000750",
+     "unknown"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0000811",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    51.0,
+    51.0,
+    28.0,
+    28.0,
+    12.0,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 27,
+   "disease_idx": 2960,
+   "disease_id": "OMIM:610829",
+   "seeds": [
+    "HP:0012443",
+    "HP:0011355",
+    "HP:0000492"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0000377",
+     "present"
+    ],
+    [
+     "HP:0030680",
+     "present"
+    ],
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    178.0,
+    207.0,
+    112.0,
+    320.0,
+    271.0,
+    194.0
+   ],
+   "final_rank": 194.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 28,
+   "disease_idx": 3215,
+   "disease_id": "OMIM:613011",
+   "seeds": [
+    "HP:0003271",
+    "HP:0000152",
+    "HP:0002664"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002719",
+     "unknown"
+    ],
+    [
+     "HP:0012758",
+     "unknown"
+    ],
+    [
+     "HP:0002205",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0000478",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    16.0,
+    16.0,
+    16.0,
+    5.0,
+    3.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "greedy_ig",
+   "run_seed": 20261204,
+   "case_idx": 29,
+   "disease_idx": 5709,
+   "disease_id": "OMIM:619775",
+   "seeds": [
+    "HP:0001270",
+    "HP:0000348",
+    "HP:0001155"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002194",
+     "absent"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0004325",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    37.0,
+    14.0,
+    8.0,
+    5.0,
+    4.0,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 0,
+   "disease_idx": 1825,
+   "disease_id": "OMIM:300896",
+   "seeds": [
+    "HP:0001324",
+    "HP:0000277",
+    "HP:0000556"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0009576",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0001760",
+     "unknown"
+    ],
+    [
+     "HP:0001611",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    4.0,
+    3.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 1,
+   "disease_idx": 2140,
+   "disease_id": "OMIM:600721",
+   "seeds": [
+    "HP:0000478",
+    "HP:0011198",
+    "HP:0000152"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001263",
+     "unknown"
+    ],
+    [
+     "HP:0001760",
+     "unknown"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0000750",
+     "absent"
+    ],
+    [
+     "HP:0001892",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    58.0,
+    58.0,
+    58.0,
+    25.0,
+    13.0,
+    12.0
+   ],
+   "final_rank": 12.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 2,
+   "disease_idx": 2772,
+   "disease_id": "OMIM:609141",
+   "seeds": [
+    "HP:0004298",
+    "HP:0000023",
+    "HP:0011488"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001595",
+     "absent"
+    ],
+    [
+     "HP:0001999",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0001939",
+     "absent"
+    ],
+    [
+     "HP:0007663",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    17.0
+   ],
+   "final_rank": 17.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 3,
+   "disease_idx": 5391,
+   "disease_id": "OMIM:619083",
+   "seeds": [
+    "HP:0001344",
+    "HP:0002031",
+    "HP:0000750"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000708",
+     "absent"
+    ],
+    [
+     "HP:0002500",
+     "present"
+    ],
+    [
+     "HP:0011968",
+     "unknown"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    2.0,
+    99.0,
+    52.0,
+    52.0,
+    20.0,
+    9.0
+   ],
+   "final_rank": 9.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 4,
+   "disease_idx": 5312,
+   "disease_id": "OMIM:618918",
+   "seeds": [
+    "HP:0001018",
+    "HP:0001155",
+    "HP:0031703"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001305",
+     "unknown"
+    ],
+    [
+     "HP:0001939",
+     "absent"
+    ],
+    [
+     "HP:0001871",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    5.0,
+    2.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 5,
+   "disease_idx": 1155,
+   "disease_id": "OMIM:240800",
+   "seeds": [
+    "HP:0000486",
+    "HP:0000496",
+    "HP:0000549"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001270",
+     "absent"
+    ],
+    [
+     "HP:0000377",
+     "absent"
+    ],
+    [
+     "HP:0001251",
+     "absent"
+    ],
+    [
+     "HP:0000639",
+     "absent"
+    ],
+    [
+     "HP:0000079",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    500.5,
+    347.5,
+    242.5,
+    292.5,
+    229.5,
+    185.0
+   ],
+   "final_rank": 185.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 6,
+   "disease_idx": 4985,
+   "disease_id": "OMIM:618240",
+   "seeds": [
+    "HP:0000707",
+    "HP:0030085",
+    "HP:0008972"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0011968",
+     "absent"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ],
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0011923",
+     "present"
+    ],
+    [
+     "HP:0001250",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    28.0,
+    21.0,
+    9.0,
+    8.0,
+    4.0,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 7,
+   "disease_idx": 1217,
+   "disease_id": "OMIM:245660",
+   "seeds": [
+    "HP:0001597",
+    "HP:0008390",
+    "HP:0001608"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001305",
+     "absent"
+    ],
+    [
+     "HP:0001611",
+     "absent"
+    ],
+    [
+     "HP:0008404",
+     "present"
+    ],
+    [
+     "HP:0001615",
+     "present"
+    ],
+    [
+     "HP:0430007",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 8,
+   "disease_idx": 557,
+   "disease_id": "OMIM:175700",
+   "seeds": [
+    "HP:0001172",
+    "HP:0100689",
+    "HP:0002007"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0001159",
+     "present"
+    ],
+    [
+     "HP:0001156",
+     "present"
+    ],
+    [
+     "HP:0000256",
+     "present"
+    ],
+    [
+     "HP:0010055",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 9,
+   "disease_idx": 2021,
+   "disease_id": "OMIM:310468",
+   "seeds": [
+    "HP:0005576",
+    "HP:0030760",
+    "HP:0000092"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000090",
+     "absent"
+    ],
+    [
+     "HP:0001939",
+     "present"
+    ],
+    [
+     "HP:0000093",
+     "present"
+    ],
+    [
+     "HP:0000924",
+     "absent"
+    ],
+    [
+     "HP:0000096",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    4.5,
+    2.0,
+    1.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 10,
+   "disease_idx": 8,
+   "disease_id": "OMIM:101800",
+   "seeds": [
+    "HP:0004322",
+    "HP:0002813",
+    "HP:0003312"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001547",
+     "absent"
+    ],
+    [
+     "HP:0006487",
+     "absent"
+    ],
+    [
+     "HP:0009540",
+     "absent"
+    ],
+    [
+     "HP:0002644",
+     "unknown"
+    ],
+    [
+     "HP:0011927",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    63.0,
+    30.0,
+    14.0,
+    14.0,
+    14.0,
+    5.0
+   ],
+   "final_rank": 5.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 11,
+   "disease_idx": 5178,
+   "disease_id": "OMIM:618652",
+   "seeds": [
+    "HP:0001671",
+    "HP:0000589",
+    "HP:0002597"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0012531",
+     "unknown"
+    ],
+    [
+     "HP:0000078",
+     "present"
+    ],
+    [
+     "HP:0001999",
+     "absent"
+    ],
+    [
+     "HP:0000028",
+     "present"
+    ],
+    [
+     "HP:0000750",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    15.0,
+    15.0,
+    10.0,
+    5.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 12,
+   "disease_idx": 3935,
+   "disease_id": "OMIM:615387",
+   "seeds": [
+    "HP:0000951",
+    "HP:0002205",
+    "HP:0032170"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0002783",
+     "absent"
+    ],
+    [
+     "HP:0001744",
+     "present"
+    ],
+    [
+     "HP:0001618",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0010702",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    5.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 13,
+   "disease_idx": 5421,
+   "disease_id": "OMIM:619141",
+   "seeds": [
+    "HP:0010546",
+    "HP:0002380",
+    "HP:0002167"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001288",
+     "absent"
+    ],
+    [
+     "HP:0001324",
+     "absent"
+    ],
+    [
+     "HP:0007089",
+     "unknown"
+    ],
+    [
+     "HP:0001608",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    8.5,
+    4.5,
+    8.5,
+    8.5,
+    8.5,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 14,
+   "disease_idx": 3848,
+   "disease_id": "OMIM:615120",
+   "seeds": [
+    "HP:0000152",
+    "HP:0030319",
+    "HP:0000774"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0000508",
+     "present"
+    ],
+    [
+     "HP:0001760",
+     "unknown"
+    ],
+    [
+     "HP:0000597",
+     "absent"
+    ],
+    [
+     "HP:0001939",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 15,
+   "disease_idx": 2993,
+   "disease_id": "OMIM:611182",
+   "seeds": [
+    "HP:0000492",
+    "HP:0034337",
+    "HP:0009473"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001999",
+     "absent"
+    ],
+    [
+     "HP:0000811",
+     "absent"
+    ],
+    [
+     "HP:0009183",
+     "present"
+    ],
+    [
+     "HP:0002814",
+     "present"
+    ],
+    [
+     "HP:0001371",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    8.0,
+    7.0,
+    10.0
+   ],
+   "final_rank": 10.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 16,
+   "disease_idx": 4916,
+   "disease_id": "OMIM:618114",
+   "seeds": [
+    "HP:0001948",
+    "HP:0200114",
+    "HP:0000818"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0000859",
+     "absent"
+    ],
+    [
+     "HP:0001622",
+     "absent"
+    ],
+    [
+     "HP:0002900",
+     "present"
+    ],
+    [
+     "HP:0003351",
+     "present"
+    ],
+    [
+     "HP:0000079",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 17,
+   "disease_idx": 6329,
+   "disease_id": "OMIM:621587",
+   "seeds": [
+    "HP:0000798",
+    "HP:0000512",
+    "HP:0001626"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001252",
+     "present"
+    ],
+    [
+     "HP:0001627",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0000356",
+     "absent"
+    ],
+    [
+     "HP:0001290",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    8.0,
+    6.0,
+    3.0,
+    2.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 18,
+   "disease_idx": 5548,
+   "disease_id": "OMIM:619420",
+   "seeds": [
+    "HP:0006956",
+    "HP:0000924",
+    "HP:0004322"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001760",
+     "present"
+    ],
+    [
+     "HP:0000953",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "present"
+    ],
+    [
+     "HP:0000252",
+     "present"
+    ],
+    [
+     "HP:0001252",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    3.0,
+    3.0,
+    3.0,
+    2.0,
+    1.0,
+    7.0
+   ],
+   "final_rank": 7.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 19,
+   "disease_idx": 326,
+   "disease_id": "OMIM:145900",
+   "seeds": [
+    "HP:0001765",
+    "HP:0010674",
+    "HP:0011096"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0003474",
+     "unknown"
+    ],
+    [
+     "HP:0002936",
+     "absent"
+    ],
+    [
+     "HP:0002650",
+     "present"
+    ],
+    [
+     "HP:0001315",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    4.0,
+    3.0
+   ],
+   "final_rank": 3.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 20,
+   "disease_idx": 898,
+   "disease_id": "OMIM:215250",
+   "seeds": [
+    "HP:0001939",
+    "HP:0000924",
+    "HP:0003330"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0004325",
+     "present"
+    ],
+    [
+     "HP:0012378",
+     "absent"
+    ],
+    [
+     "HP:0000951",
+     "absent"
+    ],
+    [
+     "HP:0004349",
+     "unknown"
+    ],
+    [
+     "HP:0001252",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    232.5,
+    84.0,
+    81.0,
+    42.0,
+    42.0,
+    23.0
+   ],
+   "final_rank": 23.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 21,
+   "disease_idx": 2952,
+   "disease_id": "OMIM:610758",
+   "seeds": [
+    "HP:0000252",
+    "HP:0001155",
+    "HP:0001181"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0000369",
+     "present"
+    ],
+    [
+     "HP:0001511",
+     "present"
+    ],
+    [
+     "HP:0000568",
+     "present"
+    ],
+    [
+     "HP:0001531",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    3.5,
+    2.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "final_rank": 1.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 22,
+   "disease_idx": 4971,
+   "disease_id": "OMIM:618224",
+   "seeds": [
+    "HP:0001347",
+    "HP:0003011",
+    "HP:0001438"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001276",
+     "absent"
+    ],
+    [
+     "HP:0001250",
+     "present"
+    ],
+    [
+     "HP:0001892",
+     "absent"
+    ],
+    [
+     "HP:0007108",
+     "absent"
+    ],
+    [
+     "HP:0001507",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    44.0,
+    29.0,
+    23.0,
+    23.0,
+    23.0,
+    10.0
+   ],
+   "final_rank": 10.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 23,
+   "disease_idx": 4316,
+   "disease_id": "OMIM:616413",
+   "seeds": [
+    "HP:0002011",
+    "HP:0012443",
+    "HP:0001266"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001942",
+     "absent"
+    ],
+    [
+     "HP:0000252",
+     "absent"
+    ],
+    [
+     "HP:0001250",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ],
+    [
+     "HP:0001510",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    29.5,
+    24.5,
+    13.0,
+    6.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 24,
+   "disease_idx": 4820,
+   "disease_id": "OMIM:617871",
+   "seeds": [
+    "HP:0008046",
+    "HP:0007843",
+    "HP:0000587"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001123",
+     "unknown"
+    ],
+    [
+     "HP:0000556",
+     "absent"
+    ],
+    [
+     "HP:0000580",
+     "present"
+    ],
+    [
+     "HP:0000545",
+     "unknown"
+    ],
+    [
+     "HP:0001133",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    13.5,
+    13.5,
+    5.5,
+    4.0,
+    4.0,
+    3.5
+   ],
+   "final_rank": 3.5
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 25,
+   "disease_idx": 1836,
+   "disease_id": "OMIM:300942",
+   "seeds": [
+    "HP:0000234",
+    "HP:0000864",
+    "HP:0040075"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0001305",
+     "absent"
+    ],
+    [
+     "HP:0004325",
+     "absent"
+    ],
+    [
+     "HP:0001155",
+     "absent"
+    ],
+    [
+     "HP:0033725",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    27.0,
+    17.0,
+    16.0,
+    11.0,
+    6.0,
+    4.0
+   ],
+   "final_rank": 4.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 26,
+   "disease_idx": 4826,
+   "disease_id": "OMIM:617883",
+   "seeds": [
+    "HP:0030084",
+    "HP:0002977",
+    "HP:0008050"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001250",
+     "unknown"
+    ],
+    [
+     "HP:0001871",
+     "absent"
+    ],
+    [
+     "HP:0030680",
+     "unknown"
+    ],
+    [
+     "HP:0000750",
+     "absent"
+    ],
+    [
+     "HP:0004209",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    51.0,
+    51.0,
+    78.0,
+    78.0,
+    68.0,
+    39.0
+   ],
+   "final_rank": 39.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 27,
+   "disease_idx": 2960,
+   "disease_id": "OMIM:610829",
+   "seeds": [
+    "HP:0012443",
+    "HP:0011355",
+    "HP:0000492"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0040195",
+     "absent"
+    ],
+    [
+     "HP:0001215",
+     "absent"
+    ],
+    [
+     "HP:0001999",
+     "present"
+    ],
+    [
+     "HP:0001249",
+     "absent"
+    ],
+    [
+     "HP:0001263",
+     "absent"
+    ]
+   ],
+   "rank_trace": [
+    178.0,
+    142.0,
+    142.0,
+    165.0,
+    112.0,
+    100.0
+   ],
+   "final_rank": 100.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 28,
+   "disease_idx": 3215,
+   "disease_id": "OMIM:613011",
+   "seeds": [
+    "HP:0003271",
+    "HP:0000152",
+    "HP:0002664"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0012758",
+     "unknown"
+    ],
+    [
+     "HP:0000478",
+     "unknown"
+    ],
+    [
+     "HP:0005372",
+     "present"
+    ],
+    [
+     "HP:0001507",
+     "absent"
+    ],
+    [
+     "HP:0001903",
+     "present"
+    ]
+   ],
+   "rank_trace": [
+    16.0,
+    16.0,
+    16.0,
+    10.0,
+    5.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  },
+  {
+   "policy": "mcts",
+   "run_seed": 20261204,
+   "case_idx": 29,
+   "disease_idx": 5709,
+   "disease_id": "OMIM:619775",
+   "seeds": [
+    "HP:0001270",
+    "HP:0000348",
+    "HP:0001155"
+   ],
+   "n_questions": 5,
+   "asked": [
+    [
+     "HP:0001510",
+     "absent"
+    ],
+    [
+     "HP:0002194",
+     "absent"
+    ],
+    [
+     "HP:0000750",
+     "present"
+    ],
+    [
+     "HP:0000377",
+     "present"
+    ],
+    [
+     "HP:0000486",
+     "unknown"
+    ]
+   ],
+   "rank_trace": [
+    37.0,
+    19.0,
+    7.0,
+    4.0,
+    2.0,
+    2.0
+   ],
+   "final_rank": 2.0
+  }
+ ]
+}
