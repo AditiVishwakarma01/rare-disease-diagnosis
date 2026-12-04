@@ -1,51 +1,24 @@
-"""Question-selection policies for E1 to E3.
+"""Question-selection policies used in the experiments.
 
-Every policy has the same signature:
+All policies receive the same candidate list and use the interface
+``policy(model, belief, candidates, rng, asked)``. They return a term or
+``None`` when no question is available.
 
-    policy(model, belief, candidates, rng, asked) -> term
+- ``random`` selects uniformly from the candidates.
+- ``static`` uses a fixed prior information-gain order within the candidates.
+- ``static_global`` uses that order over the full ontology, ignoring candidates.
+- ``greedy_ig`` maximises information gain under the current belief.
+- ``greedy_top5`` maximises expected top-five posterior mass.
 
-and returns one term, or None if it has nothing left to ask. `asked` is the
-list of (term, response) pairs so far. The episode loop calls every policy
-the same way; a policy that does not need an argument ignores it.
-
-The episode loop builds the candidate set once per step with
-CandidateGenerator and passes the same list to whichever policy is running.
-No policy here calls the candidate generator.
-
-  random         uniform pick from the candidates, using the episode rng
-  static         fixed term order, picks the highest-ranked term that is in
-                 the candidate set
-  static_global  same fixed term order, but walks it over ALL terms in the
-                 knowledge base and ignores the candidate set
-  greedy_ig      argmax expected information gain (information_gain.greedy_choice)
-  greedy_top5    argmax expected top-5 mass (information_gain.greedy_choice_top5)
-
-Static ordering. Both static policies rank every term by expected
-information gain under the UNIFORM prior, highest first, ties broken by term
-id. greedy_ig uses the same score and the same tie break, but under the
-current belief. So static and greedy_ig pick the same question whenever the
-current belief is uniform, by construction. In E1 the first question comes
-after the seeds have already moved the belief away from uniform, so the two
-generally do NOT agree on the first question there. They agree on it only in
-a zero-seed run.
-
-static versus static_global. static draws from the shared candidate pool,
-and that pool is built from the current belief (balanced and specific
-quotas look at the leading diseases). So static is still steered by the
-seeds and answers through its candidates, even though its own order never
-changes. static_global does not use the candidate pool at all. Its only use
-of earlier answers is to skip terms already asked or implied by them (an
-"absent" rules out the whole subtree, a "present" implies every ancestor),
-so it never asks a redundant question. It is the genuine non-adaptive floor
-for E1. It is also the one policy that does not draw from the shared
-candidate set, so its gap to static measures how much the adaptive pool
-alone contributes.
-
-Only `random` uses rng.
+The static order is built under a uniform prior and is tied to one model and
+its parameters. Create a new policy instance for another model or after
+changing parameters. Only ``random`` uses ``rng``.
 """
 import numpy as np
 from candidates import excluded_terms
 from information_gain import greedy_choice, greedy_choice_top5, info_gain
+from mcts import MCTSPolicy
+from expectimax import Depth2ExpectimaxPolicy
 
 
 def random_policy(model, belief, candidates, rng, asked):
@@ -54,8 +27,7 @@ def random_policy(model, belief, candidates, rng, asked):
     return candidates[int(rng.integers(len(candidates)))]
 
 
-# Parameters that change a model's predictions. BayesianBeliefModel has
-# beta, eps, u. FlatNaiveBayes has p_hit, p_fa, u. Whichever exist are recorded.
+# Record parameters that affect the model's predictions.
 _PARAM_NAMES = ("beta", "eps", "u", "p_hit", "p_fa")
 
 
@@ -64,19 +36,10 @@ def _params(model) -> tuple:
 
 
 class _PriorIGOrder:
-    """Shared by both static policies: rank all terms by information gain
-    under the uniform prior, once, and bind that order to one model.
+    """Cache a prior information-gain order for one model configuration.
 
-    The order is only valid for the model it was built against. Calling with
-    any other model object raises instead of returning a stale order. E2 runs
-    two models, so each needs its own policy instance (make_policies() gives a
-    fresh set).
-
-    Two checks run on every call. The model must be the same object, and its
-    noise parameters must be unchanged since the order was built. The second
-    catches set_params() on the same object, which E3 does when it sweeps eps
-    and u. Either failure raises. Build a new policy after changing
-    parameters.
+    The order is valid only for the model instance and parameters used to
+    build it. Create a new policy after changing either.
     """
 
     def __init__(self):
@@ -151,14 +114,21 @@ def greedy_top5(model, belief, candidates, rng, asked):
     return greedy_choice_top5(model, belief, candidates)
 
 
-def make_policies():
-    """Fresh policy set for one model. The two static policies are new
-    instances, so each binds to the first model it is called with. Call this
-    once per model."""
-    return {
+def make_policies(candidate_generator=None):
+    """Create a fresh policy set for one model."""
+
+    policies = {
         "random": random_policy,
         "static": StaticPolicy(),
         "static_global": StaticGlobalPolicy(),
         "greedy_ig": greedy_ig,
         "greedy_top5": greedy_top5,
     }
+
+    if candidate_generator is not None:
+        policies["mcts"] = MCTSPolicy(candidate_generator)
+        policies["expectimax"] = Depth2ExpectimaxPolicy(
+            candidate_generator
+        )
+
+    return policies
