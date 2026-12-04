@@ -84,3 +84,10 @@ Seed count is the real difficulty lever (lambda=0.15, 200 test cases):
 At the proposal's k=3, roughly 46% of cases are outside the top 10 after
 seeds, so there is headroom for questioning. E3's k sweep has a clean
 monotone gradient.
+
+## Simulator promotion (2026-12-03)
+tests/toy_cases.py was promoted to src/patient_simulator.py on Dec 3 and is
+now the reported simulator. The partner handoff note in "Case difficulty,
+throwaway generator" above ("Aditi's simulator must do the same") is obsolete:
+this is a solo build and src/patient_simulator.py already draws seeds from the
+true profile only.
