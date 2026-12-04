@@ -1,0 +1,426 @@
+{
+  "purpose": "development-only parameter fitting; not test evaluation",
+  "seed": 20261205,
+  "n_cases": 30,
+  "n_questions_per_case": 10,
+  "development_diseases": 1900,
+  "held_out_test_diseases_not_used": 4435,
+  "simulator": {
+    "lambda": 0.15,
+    "eps": 0.05,
+    "u": 0.2,
+    "n_seeds": 3
+  },
+  "grid": {
+    "betas": [
+      0.001,
+      0.01,
+      0.05,
+      0.15
+    ],
+    "epss": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "us": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "best_parameters": {
+    "mean_predictive_loglik": -9.625183524776306,
+    "beta": 0.01,
+    "eps": 0.05,
+    "u": 0.3
+  },
+  "all_results": [
+    {
+      "mean_predictive_loglik": -9.625183524776306,
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.63116183444159,
+      "beta": 0.001,
+      "eps": 0.05,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.666201396878286,
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.668790048530003,
+      "beta": 0.001,
+      "eps": 0.05,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.754928544205756,
+      "beta": 0.01,
+      "eps": 0.2,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.796650868692534,
+      "beta": 0.01,
+      "eps": 0.2,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.838022061471184,
+      "beta": 0.001,
+      "eps": 0.01,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.853965759506154,
+      "beta": 0.001,
+      "eps": 0.1,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.874115835161076,
+      "beta": 0.05,
+      "eps": 0.01,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.880864131211789,
+      "beta": 0.001,
+      "eps": 0.2,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.882694007566919,
+      "beta": 0.001,
+      "eps": 0.2,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.885385830524918,
+      "beta": 0.001,
+      "eps": 0.01,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.896033016708872,
+      "beta": 0.001,
+      "eps": 0.1,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.935604318048826,
+      "beta": 0.05,
+      "eps": 0.2,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.941454510890317,
+      "beta": 0.01,
+      "eps": 0.01,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.951793164605192,
+      "beta": 0.05,
+      "eps": 0.01,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.962615115126274,
+      "beta": 0.05,
+      "eps": 0.2,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -9.991223962703351,
+      "beta": 0.01,
+      "eps": 0.01,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -9.992798836091875,
+      "beta": 0.05,
+      "eps": 0.05,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.00921539761314,
+      "beta": 0.01,
+      "eps": 0.1,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.026368667226103,
+      "beta": 0.05,
+      "eps": 0.05,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.055254552466838,
+      "beta": 0.01,
+      "eps": 0.1,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.06164587247272,
+      "beta": 0.05,
+      "eps": 0.1,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.076209511385178,
+      "beta": 0.05,
+      "eps": 0.1,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.07766026638561,
+      "beta": 0.15,
+      "eps": 0.01,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.09862085613022,
+      "beta": 0.15,
+      "eps": 0.05,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.115689295580653,
+      "beta": 0.15,
+      "eps": 0.2,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.117193467841458,
+      "beta": 0.15,
+      "eps": 0.1,
+      "u": 0.2
+    },
+    {
+      "mean_predictive_loglik": -10.117758431396556,
+      "beta": 0.15,
+      "eps": 0.05,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.132495925070335,
+      "beta": 0.15,
+      "eps": 0.01,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.154829585383672,
+      "beta": 0.15,
+      "eps": 0.2,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.158509849803435,
+      "beta": 0.15,
+      "eps": 0.1,
+      "u": 0.3
+    },
+    {
+      "mean_predictive_loglik": -10.305521659844686,
+      "beta": 0.001,
+      "eps": 0.05,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.52739360130749,
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.562301942570839,
+      "beta": 0.01,
+      "eps": 0.2,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.606374191133641,
+      "beta": 0.001,
+      "eps": 0.1,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.626788343453464,
+      "beta": 0.001,
+      "eps": 0.2,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.642518108550492,
+      "beta": 0.05,
+      "eps": 0.01,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.650867799751639,
+      "beta": 0.001,
+      "eps": 0.01,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.75666458688515,
+      "beta": 0.05,
+      "eps": 0.2,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.765175377727854,
+      "beta": 0.01,
+      "eps": 0.01,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.787635993999128,
+      "beta": 0.01,
+      "eps": 0.1,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.789444440803207,
+      "beta": 0.05,
+      "eps": 0.05,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.817508831897028,
+      "beta": 0.15,
+      "eps": 0.01,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.837927458080587,
+      "beta": 0.05,
+      "eps": 0.1,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.888464596031882,
+      "beta": 0.15,
+      "eps": 0.2,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.916765231751352,
+      "beta": 0.15,
+      "eps": 0.1,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -10.92104102052803,
+      "beta": 0.15,
+      "eps": 0.05,
+      "u": 0.1
+    },
+    {
+      "mean_predictive_loglik": -11.750388348161529,
+      "beta": 0.001,
+      "eps": 0.05,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.755410276256432,
+      "beta": 0.001,
+      "eps": 0.1,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.76038324248706,
+      "beta": 0.01,
+      "eps": 0.2,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.778379481254204,
+      "beta": 0.01,
+      "eps": 0.05,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.879430695143235,
+      "beta": 0.001,
+      "eps": 0.2,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.897066383836737,
+      "beta": 0.05,
+      "eps": 0.01,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -11.91058753312949,
+      "beta": 0.001,
+      "eps": 0.01,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.012429916391566,
+      "beta": 0.05,
+      "eps": 0.2,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.034370232583418,
+      "beta": 0.01,
+      "eps": 0.1,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.051031923380034,
+      "beta": 0.01,
+      "eps": 0.01,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.069115631686024,
+      "beta": 0.05,
+      "eps": 0.05,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.080181943632775,
+      "beta": 0.05,
+      "eps": 0.1,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.091721866398931,
+      "beta": 0.15,
+      "eps": 0.01,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.141583643881745,
+      "beta": 0.15,
+      "eps": 0.2,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.170605783968876,
+      "beta": 0.15,
+      "eps": 0.1,
+      "u": 0.05
+    },
+    {
+      "mean_predictive_loglik": -12.173652908530538,
+      "beta": 0.15,
+      "eps": 0.05,
+      "u": 0.05
+    }
+  ]
+}
