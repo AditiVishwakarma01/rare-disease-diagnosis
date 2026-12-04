@@ -1,32 +1,46 @@
-"""Throwaway case generator so fitting, calibration and E2 are not blocked
-on the real patient simulator.
+"""Patient simulator used for every reported result.
 
-This lives in tests/ on purpose. patient_simulator.py is Aditi's and is the
-one used for every reported result. This exists only so the grid search and
-calibration curves can be developed in parallel, and it is replaced the day
-her simulator lands.
+A case is built in four steps:
+  1. Sample each annotation of the true disease with its HPO frequency.
+  2. Close the sampled set under ancestors (the true-path rule). This is the
+     only place closure is applied. Disease profiles in the belief model are
+     not closed.
+  3. Add spurious terms: Poisson(lambda * number of directly sampled terms)
+     random terms, each closed under ancestors.
+  4. Draw seeds from the true, ancestor-closed profile.
 
-It is deliberately NOT the agent's model: it samples from annotation
+Answers to questions come from the full set S, spurious terms included, with
+non-assessment at rate u and a symmetric flip at rate eps.
+
+Why seeds come from the true profile only: spurious terms stay in S and
+still drive answers to questions, which is where a clinician would meet
+them. An earlier version drew seeds from the corrupted set. At lambda=0.15
+only 55% of seeds came from the real profile and seed-only recall@10 fell to
+0.20, so the task was hard because the evidence was fabricated, not because
+diagnosis is hard.
+
+This is deliberately NOT the agent's model. It samples from annotation
 frequencies, closes under ancestors, adds spurious terms, and uses its own
-noise rates. Any result produced with it must be labelled as such.
+noise rates. The agent's assumed eps and u are fitted separately (fit.py).
 """
 import numpy as np
 
 
-class ToyCase:
-    __slots__ = ("d", "disease_id", "S", "seeds")
+class Case:
+    __slots__ = ("d", "disease_id", "S", "S_true", "seeds")
 
-    def __init__(self, d, disease_id, S, seeds):
+    def __init__(self, d, disease_id, S, seeds, S_true=None):
         self.d = d                  # belief index of the true disease
         self.disease_id = disease_id
-        self.S = S                  # true phenotype set, ancestor-closed
+        self.S = S                  # full phenotype set, spurious included, ancestor-closed
+        self.S_true = S_true if S_true is not None else S   # true profile only, ancestor-closed
         self.seeds = seeds
 
 
-class ToyGenerator:
+class PatientSimulator:
     def __init__(self, kb, lam=0.15, eps=0.05, u=0.2, n_seeds=3, seed=20261122):
         self.kb = kb
-        self.lam = lam              # spurious term rate (fraction of |S|)
+        self.lam = lam              # spurious term rate (fraction of directly sampled terms)
         self.eps = eps              # answer flip rate
         self.u = u                  # non-assessment rate
         self.n_seeds = n_seeds
@@ -44,7 +58,7 @@ class ToyGenerator:
             self._freq[disease_id] = f
         return f
 
-    def case(self, d: int) -> ToyCase:
+    def case(self, d: int) -> Case:
         did = self.kb.disease_order[d]
         freqs = self._freqs(did)
         S = {t for t, f in freqs.items() if self.rng.random() < f}
@@ -61,17 +75,13 @@ class ToyGenerator:
             pool = self.kb.term_order
             extra = {pool[i] for i in self.rng.integers(0, len(pool), n_spur)}
             S_all |= set(self.kb.ont.close_under_ancestors(extra))
-        # Seeds come from the TRUE profile only. Spurious terms remain in S
-        # and still drive answers to questions, which is where a clinician
-        # would encounter them. Drawing seeds from the corrupted set instead
-        # makes the task hard because the evidence is fabricated, not because
-        # diagnosis is hard.
+        # Seeds come from the TRUE profile only. See the module docstring.
         pool = sorted(S_real & set(self.kb.term_order))
         k = min(self.n_seeds, len(pool))
         seeds = [pool[i] for i in self.rng.choice(len(pool), k, replace=False)] if k else []
-        return ToyCase(d, did, S_all, seeds)
+        return Case(d, did, S_all, seeds, S_true=S_real)
 
-    def answer(self, case: ToyCase, q: str) -> str:
+    def answer(self, case: Case, q: str) -> str:
         if self.rng.random() < self.u:
             return "unknown"
         truth = "present" if (self.kb.ont.sub(q) & case.S) else "absent"
@@ -82,3 +92,57 @@ class ToyGenerator:
     def sample(self, disease_idx, n):
         idx = self.rng.choice(np.asarray(disease_idx), size=n, replace=True)
         return [self.case(int(i)) for i in idx]
+
+    def validate(self, disease_idx, n=500, n_questions=40):
+        """Generate n cases, ask each n_questions questions, and compare the
+        realised noise against the configured settings.
+
+        Questions are half drawn from the case's own S (true answer present)
+        and half uniformly from all terms (true answer almost always absent),
+        so both branches of the flip are exercised. The true answer is
+        recomputed here independently of answer() and compared with what
+        answer() returned.
+
+        Realised u = unknowns / all answers.
+        Realised eps = answers that disagree with the truth / non-unknown answers.
+        Spurious terms = terms in S that are not in the true closed profile.
+        """
+        cases = self.sample(disease_idx, n)
+        terms = self.kb.term_order
+        term_set = set(terms)
+        n_ans = n_unknown = n_known = n_flip = 0
+        sizes, spur, n_seeds, seeds_true = [], [], [], 0
+        for c in cases:
+            sizes.append(len(c.S))
+            spur.append(len(c.S - c.S_true))
+            n_seeds.append(len(c.seeds))
+            seeds_true += sum(s in c.S_true for s in c.seeds)
+
+            own = sorted(c.S & term_set)
+            n_own = min(n_questions // 2, len(own))
+            qs = [own[i] for i in self.rng.choice(len(own), n_own, replace=False)] if n_own else []
+            qs += [terms[i] for i in self.rng.integers(0, len(terms), n_questions - n_own)]
+            for q in qs:
+                truth = "present" if (self.kb.ont.sub(q) & c.S) else "absent"
+                r = self.answer(c, q)
+                n_ans += 1
+                if r == "unknown":
+                    n_unknown += 1
+                else:
+                    n_known += 1
+                    n_flip += (r != truth)
+
+        total_seeds = sum(n_seeds)
+        return {
+            "n_cases": n,
+            "n_answers": n_ans,
+            "median_S": float(np.median(sizes)),
+            "median_spurious_terms": float(np.median(spur)),
+            "mean_seeds": float(np.mean(n_seeds)),
+            "frac_seeds_from_true_profile": seeds_true / total_seeds if total_seeds else float("nan"),
+            "u_configured": self.u,
+            "u_realised": n_unknown / n_ans if n_ans else float("nan"),
+            "eps_configured": self.eps,
+            "eps_realised": n_flip / n_known if n_known else float("nan"),
+            "lambda_configured": self.lam,
+        }
