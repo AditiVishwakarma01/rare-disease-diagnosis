@@ -58,10 +58,11 @@ class PatientSimulator:
             self._freq[disease_id] = f
         return f
 
-    def case(self, d: int) -> Case:
+    def case(self, d: int, rng=None) -> Case:
+        rng = self.rng if rng is None else rng
         did = self.kb.disease_order[d]
         freqs = self._freqs(did)
-        S = {t for t, f in freqs.items() if self.rng.random() < f}
+        S = {t for t, f in freqs.items() if rng.random() < f}
         if not S and freqs:
             S = {max(freqs, key=freqs.get)}
         S_real = set(self.kb.ont.close_under_ancestors(S))
@@ -69,31 +70,33 @@ class PatientSimulator:
         # annotations, not the ancestor-closed set. Closure roughly triples
         # the set in a 20k-term DAG, so scaling lambda by |S_real| would make
         # a nominal 15% noise rate add ~17 unrelated findings.
-        n_spur = self.rng.poisson(self.lam * max(len(S), 1))
+        n_spur = rng.poisson(self.lam * max(len(S), 1))
         S_all = set(S_real)
         if n_spur:
             pool = self.kb.term_order
-            extra = {pool[i] for i in self.rng.integers(0, len(pool), n_spur)}
+            extra = {pool[i] for i in rng.integers(0, len(pool), n_spur)}
             S_all |= set(self.kb.ont.close_under_ancestors(extra))
         # Seeds come from the TRUE profile only. See the module docstring.
         pool = sorted(S_real & set(self.kb.term_order))
         k = min(self.n_seeds, len(pool))
-        seeds = [pool[i] for i in self.rng.choice(len(pool), k, replace=False)] if k else []
+        seeds = [pool[i] for i in rng.choice(len(pool), k, replace=False)] if k else []
         return Case(d, did, S_all, seeds, S_true=S_real)
 
-    def answer(self, case: Case, q: str) -> str:
-        if self.rng.random() < self.u:
+    def answer(self, case: Case, q: str, rng=None) -> str:
+        rng = self.rng if rng is None else rng
+        if rng.random() < self.u:
             return "unknown"
         truth = "present" if (self.kb.ont.sub(q) & case.S) else "absent"
-        if self.rng.random() < self.eps:
+        if rng.random() < self.eps:
             return "absent" if truth == "present" else "present"
         return truth
 
-    def sample(self, disease_idx, n):
-        idx = self.rng.choice(np.asarray(disease_idx), size=n, replace=True)
-        return [self.case(int(i)) for i in idx]
+    def sample(self, disease_idx, n, rng=None):
+        rng = self.rng if rng is None else rng
+        idx = rng.choice(np.asarray(disease_idx), size=n, replace=True)
+        return [self.case(int(i), rng=rng) for i in idx]
 
-    def validate(self, disease_idx, n=500, n_questions=40):
+    def validate(self, disease_idx, n=500, n_questions=40, seed=0):
         """Generate n cases, ask each n_questions questions, and compare the
         realised noise against the configured settings.
 
@@ -106,8 +109,13 @@ class PatientSimulator:
         Realised u = unknowns / all answers.
         Realised eps = answers that disagree with the truth / non-unknown answers.
         Spurious terms = terms in S that are not in the true closed profile.
+
+        validate() uses its own generator, seeded by `seed`, and never touches
+        self.rng. Calling it before sample() does not change which cases
+        sample() returns afterwards.
         """
-        cases = self.sample(disease_idx, n)
+        rng = np.random.default_rng(seed)
+        cases = self.sample(disease_idx, n, rng=rng)
         terms = self.kb.term_order
         term_set = set(terms)
         n_ans = n_unknown = n_known = n_flip = 0
@@ -120,11 +128,11 @@ class PatientSimulator:
 
             own = sorted(c.S & term_set)
             n_own = min(n_questions // 2, len(own))
-            qs = [own[i] for i in self.rng.choice(len(own), n_own, replace=False)] if n_own else []
-            qs += [terms[i] for i in self.rng.integers(0, len(terms), n_questions - n_own)]
+            qs = [own[i] for i in rng.choice(len(own), n_own, replace=False)] if n_own else []
+            qs += [terms[i] for i in rng.integers(0, len(terms), n_questions - n_own)]
             for q in qs:
                 truth = "present" if (self.kb.ont.sub(q) & c.S) else "absent"
-                r = self.answer(c, q)
+                r = self.answer(c, q, rng=rng)
                 n_ans += 1
                 if r == "unknown":
                     n_unknown += 1
