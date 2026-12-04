@@ -19,6 +19,20 @@ only 55% of seeds came from the real profile and seed-only recall@10 fell to
 0.20, so the task was hard because the evidence was fabricated, not because
 diagnosis is hard.
 
+Spurious-term semantics (spurious_semantics):
+  "subsumed" (default)  spurious terms are closed under ancestors and answer
+                        through sub(q) like real findings. A patient with an
+                        incidental limb finding answers yes to "any limb
+                        abnormality". This is the faithful setting.
+  "exact"               spurious terms are not closed, and a spurious term
+                        answers "present" only when asked about by its own id.
+                        The true profile still answers through sub(q). This is
+                        an E1 ablation only: it measures how much of greedy's
+                        advantage over static comes from avoiding broad
+                        questions that incidental findings turn present.
+Closure consumes no random draws, so both settings produce the same diseases,
+seeds and noise draws for the same seed.
+
 This is deliberately NOT the agent's model. It samples from annotation
 frequencies, closes under ancestors, adds spurious terms, and uses its own
 noise rates. The agent's assumed eps and u are fitted separately (fit.py).
@@ -38,8 +52,13 @@ class Case:
 
 
 class PatientSimulator:
-    def __init__(self, kb, lam=0.15, eps=0.05, u=0.2, n_seeds=3, seed=20261122):
+    def __init__(self, kb, lam=0.15, eps=0.05, u=0.2, n_seeds=3, seed=20261122,
+                 spurious_semantics="subsumed"):
+        if spurious_semantics not in ("subsumed", "exact"):
+            raise ValueError(f"spurious_semantics must be 'subsumed' or 'exact', "
+                             f"got {spurious_semantics!r}")
         self.kb = kb
+        self.spurious_semantics = spurious_semantics
         self.lam = lam              # spurious term rate (fraction of directly sampled terms)
         self.eps = eps              # answer flip rate
         self.u = u                  # non-assessment rate
@@ -75,7 +94,9 @@ class PatientSimulator:
         if n_spur:
             pool = self.kb.term_order
             extra = {pool[i] for i in rng.integers(0, len(pool), n_spur)}
-            S_all |= set(self.kb.ont.close_under_ancestors(extra))
+            if self.spurious_semantics == "subsumed":
+                extra = set(self.kb.ont.close_under_ancestors(extra))
+            S_all |= extra
         # Seeds come from the TRUE profile only. See the module docstring.
         pool = sorted(S_real & set(self.kb.term_order))
         k = min(self.n_seeds, len(pool))
@@ -86,10 +107,16 @@ class PatientSimulator:
         rng = self.rng if rng is None else rng
         if rng.random() < self.u:
             return "unknown"
-        truth = "present" if (self.kb.ont.sub(q) & case.S) else "absent"
+        truth = "present" if self._present(case, q) else "absent"
         if rng.random() < self.eps:
             return "absent" if truth == "present" else "present"
         return truth
+
+    def _present(self, case: Case, q: str) -> bool:
+        """Noise-free answer to q under the configured spurious semantics."""
+        if self.spurious_semantics == "subsumed":
+            return bool(self.kb.ont.sub(q) & case.S)
+        return bool(self.kb.ont.sub(q) & case.S_true) or q in (case.S - case.S_true)
 
     def sample(self, disease_idx, n, rng=None):
         rng = self.rng if rng is None else rng
@@ -131,7 +158,12 @@ class PatientSimulator:
             qs = [own[i] for i in rng.choice(len(own), n_own, replace=False)] if n_own else []
             qs += [terms[i] for i in rng.integers(0, len(terms), n_questions - n_own)]
             for q in qs:
-                truth = "present" if (self.kb.ont.sub(q) & c.S) else "absent"
+                sub = self.kb.ont.sub(q)
+                if self.spurious_semantics == "subsumed":
+                    hit = bool(sub & c.S)
+                else:
+                    hit = bool(sub & c.S_true) or q in (c.S - c.S_true)
+                truth = "present" if hit else "absent"
                 r = self.answer(c, q, rng=rng)
                 n_ans += 1
                 if r == "unknown":
@@ -153,4 +185,5 @@ class PatientSimulator:
             "eps_configured": self.eps,
             "eps_realised": n_flip / n_known if n_known else float("nan"),
             "lambda_configured": self.lam,
+            "spurious_semantics": self.spurious_semantics,
         }
