@@ -1,0 +1,14 @@
+  ontology       5000 episodes in 339.6s
+  flat           5000 episodes in 1842.2s
+wrote results/e2.json (11.4 MB, asked lists kept)
+policy          recall@1  recall@5 recall@10       mrr median_ra questions top5_cens top5_exit
+ontology           0.702     0.817     0.856     0.756     1.000     3.967     0.110     0.073
+flat               0.137     0.280     0.362     0.220    31.250    10.835     0.623     0.097
+seed_only_recall@10 ontology       = 0.544
+seed_only_recall@10 flat           = 0.229
+
+R@5, mean over seeds per case, 95% bootstrap CI over cases:
+  ontology       0.817 [0.801, 0.833]
+  flat           0.280 [0.258, 0.303]
+
+paired delta R@5 ontology - flat: +0.537 [+0.515, +0.559]

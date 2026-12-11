@@ -1,0 +1,11 @@
+64 settings in 1169s
+  LL   -9.5588  beta=0.01   eps=0.01  u=0.2
+  LL   -9.5869  beta=0.001  eps=0.01  u=0.2
+  LL   -9.6390  beta=0.05   eps=0.01  u=0.2
+  LL   -9.8104  beta=0.001  eps=0.05  u=0.2
+  LL   -9.8262  beta=0.01   eps=0.01  u=0.3
+  LL   -9.8557  beta=0.001  eps=0.1   u=0.2
+  LL   -9.8925  beta=0.05   eps=0.05  u=0.2
+  LL   -9.8949  beta=0.05   eps=0.01  u=0.3
+  LL   -9.8968  beta=0.01   eps=0.05  u=0.2
+  LL   -9.9024  beta=0.001  eps=0.01  u=0.3
