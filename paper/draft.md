@@ -385,6 +385,95 @@ counterfactual that removes one route by which incidental findings mislead,
 so these results say how much that route costs each policy at this setting.
 They do not show how the effect scales with λ, budget or noise mismatch.
 
+### 5.4 E4: does lookahead help?
+
+**[FLAG]** Section 4.3 does not yet describe MCTS or exact expectimax. Both
+need a Method paragraph before this subsection reads on its own.
+
+**Setup.** This is a development pilot, not a test-split result: 30 distinct
+development diseases, two run seeds, k = 3 seeds and a budget of B = 5
+questions. The agent uses β = 0.01, ε = 0.05 and u = 0.3 (fitted on
+development cases), and the simulator uses λ = 0.15, ε = 0.05 and u = 0.2.
+Four arms share the same cases, candidate generator and random streams:
+greedy_ig, greedy_top5, MCTS at depth 2 with 10 simulations per decision,
+and exact depth-2 expectimax. MCTS and expectimax both score a state by its
+top-5 posterior mass. Expectimax enumerates all three answers to two
+consecutive questions, so it is the best any two-step lookahead can do on
+that objective over these candidate sets. We checked the pairing directly:
+rerunning the greedy arms reproduces every recorded episode exactly. MCTS
+was not rerun; its results are the pilot's, and its cost comes from
+replaying its recorded states. Intervals are 95% bootstrap intervals over
+the 30 cases (1,000 resamples), after averaging each case over its two run
+seeds. Case counts below are given as first arm better / tied / second arm
+better.
+
+**Table 4.** E4 development pilot, B = 5. Questions to top 5 is censored at
+5.
+
+| arm | questions to top 5 [95% CI] | R@5 | R@1 | never in top 5 | seconds per decision |
+| --- | --- | --- | --- | --- | --- |
+| greedy_ig | 2.57 [1.88, 3.35] | 0.467 | 0.317 | 0.383 | 0.0026 |
+| greedy_top5 | 2.63 [1.88, 3.37] | 0.517 | 0.250 | 0.367 | 0.0024 |
+| MCTS, depth 2, 10 simulations | 2.90 [2.05, 3.68] | 0.483 | 0.283 | 0.467 | 0.054 |
+| expectimax, depth 2 | 2.58 [1.83, 3.37] | 0.517 | 0.217 | 0.383 | 0.321 |
+
+**Table 5.** Paired differences, first arm minus second.
+
+| comparison | questions to top 5 | R@5 | R@1 |
+| --- | --- | --- | --- |
+| MCTS − greedy_ig | +0.333 [+0.033, +0.717] (1/24/5) | +0.017 [−0.067, +0.083] | −0.033 [−0.117, +0.033] |
+| expectimax − MCTS | −0.317 [−0.650, −0.033] (5/25/0) | +0.033 [−0.033, +0.100] | −0.067 [−0.200, +0.067] |
+| expectimax − greedy_ig | +0.017 [−0.100, +0.150] (2/26/2) | +0.050 [0.000, +0.117] | −0.100 [−0.217, +0.017] |
+| expectimax − greedy_top5 | −0.050 [−0.267, +0.150] | 0.000 [−0.100, +0.100] | −0.033 [−0.100, +0.033] |
+
+**MCTS's deficit is search noise.** MCTS needs 0.33 more questions than
+greedy to reach the top five, an interval that excludes zero. Exact search
+over the same root candidates and the same objective recovers that loss:
+expectimax needs 0.32 fewer questions than MCTS, is better on 5 cases and
+worse on none. The deficit therefore comes from how MCTS searches, not from
+looking ahead. With 10 simulations and 20 root candidates, UCT tries
+unvisited root questions first, in random order, so it scores at most half
+of the candidates, each from a single sampled answer.
+
+**Exact depth-2 lookahead nonetheless ties greedy.** Expectimax reaches the
+top five in +0.017 questions relative to greedy_ig, with interval [−0.100,
++0.150], and the two arms are identical on 26 of the 30 cases. At this
+setting the interval rules out a gain of more than about 0.10 questions from
+two-step lookahead.
+
+**What expectimax gains comes from its objective.** Expectimax asks a
+different question from greedy_ig on 210 of 300 steps, including the first
+question in 46 of 60 episodes, yet no paired difference between expectimax
+and greedy_top5, the one-step arm with the same top-5 objective, is
+distinguishable from zero. Its small R@5 edge over greedy_ig (+0.050, interval
+touching zero) and its R@1 cost (−0.100 [−0.217, +0.017]) match the pattern
+of greedy_top5 against greedy_ig, which is what optimising top-5 mass instead
+of entropy produces. We detect no contribution from the second step of
+lookahead. The expectimax-greedy_top5 intervals are wide (about ±0.2
+questions), so this is an absence of evidence at 30 cases, not a tight
+equivalence.
+
+**Cost.** Per decision, MCTS took about 21 times as long as greedy_ig and
+expectimax about 125 times as long, measured on one machine in a single
+process.
+
+**What this does not settle.**
+
+- *Depth.* Expectimax bounds two-step lookahead only. The proposal's
+  configuration is depth 3 with 100 to 200 simulations. These results show
+  that the pilot's negative is not caused by too few simulations at depth 2.
+  They say nothing about deeper search.
+- *Split and scale.* This is a 30-case development pilot at B = 5, where 38%
+  of greedy cases never reach the top five. No test-split run exists.
+- *What the ceiling bounds.* Expectimax is exact in the agent's model: it
+  maximises expected top-5 mass under the agent's assumed noise (u = 0.3,
+  against the simulator's 0.2), and it is exact over answers given
+  second-step candidate sets that include a random quota. It bounds what
+  two-step search can achieve on its own objective, not on the outcome
+  metric. A search that disagreed with the agent's model could in principle
+  do better on the outcome metric by chance, but not by searching harder
+  within that model.
+
 ## 6. Limitations
 
 **Conditional independence compounds.** The model treats findings as
