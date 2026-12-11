@@ -111,3 +111,102 @@ from 13 to 4 and lifted static (R@10 0.70 to 0.80) and static_global (0.67 to
 over static is avoiding broad questions that incidental findings turn
 present, not general question-selection skill. Small sample: 30 cases, one
 run seed.
+
+CORRECTED by the full E1 run below: at 1000 cases the exact ablation removes
+only 0.010 of greedy_ig's 0.080 R@5 lead over static. The mechanism explains
+static versus static_global, not greedy versus static.
+
+## Parameter fit (2026-12-03)
+fit.grid_search on 100 dev cases (default simulator: lambda=0.15, eps=0.05,
+u=0.2, 3 seeds, subsumed), greedy_ig, 10 questions, 64 settings. Answers use
+common random numbers per (case, term) so every setting sees the same answer
+to the same question. Full table in results/fit.json (src/run_fit.py).
+
+Chosen: beta=0.01, eps=0.01, u=0.2. Mean held-out answer log-likelihood per
+case -9.5588.
+
+| rank | mean LL | beta | eps | u |
+| --- | --- | --- | --- | --- |
+| 1 | -9.5588 | 0.01 | 0.01 | 0.2 |
+| 2 | -9.5869 | 0.001 | 0.01 | 0.2 |
+| 3 | -9.6390 | 0.05 | 0.01 | 0.2 |
+| 4 | -9.8104 | 0.001 | 0.05 | 0.2 |
+| 5 | -9.8262 | 0.01 | 0.01 | 0.3 |
+| 9 | -9.8968 | 0.01 | 0.05 | 0.2 |
+
+Row 9 is the default E1 is running with (0.338 below the best per case).
+u lands on the simulator's true 0.2. eps lands on 0.01, below the
+simulator's true 0.05, and 0.01 is the lowest value in the grid, so the
+optimum may lie below it. eps=0.01 is best at every beta. Not yet acted on.
+
+## E1, full run (2026-12-03)
+src/experiments.py defaults: B = 15, 1000 test cases, run seeds 0 to 4.
+Agent at defaults (beta=0.01, eps=0.05, u=0.2), so this is the matched-noise
+condition. Not the fitted eps=0.01. results/e1.json (subsumed) and
+results/e1_exact.json (exact), same cases and seeds, checked. CIs: bootstrap
+over cases after averaging each case over its five seeds.
+
+Seed-only recall@10 = 0.542 (reference 0.54). Nothing near 0.95.
+
+Subsumed (main condition):
+
+| policy | R@1 | R@5 [95% CI] | R@10 | q to top5 | censored | exited |
+| --- | --- | --- | --- | --- | --- | --- |
+| random | 0.448 | 0.670 [0.649, 0.691] | 0.753 | 5.81 | 0.245 | 0.085 |
+| static | 0.506 | 0.721 [0.700, 0.742] | 0.802 | 4.90 | 0.177 | 0.102 |
+| static_global | 0.380 | 0.606 [0.583, 0.630] | 0.688 | 5.21 | 0.220 | 0.174 |
+| greedy_ig | 0.673 | 0.802 [0.785, 0.819] | 0.852 | 4.07 | 0.117 | 0.082 |
+| greedy_top5 | 0.617 | 0.807 [0.789, 0.824] | 0.853 | 4.10 | 0.120 | 0.073 |
+
+Paired R@5 greedy_ig - random: +0.131 [+0.116, +0.147].
+
+Exact ablation:
+
+| policy | R@1 | R@5 [95% CI] | R@10 | censored | exited |
+| --- | --- | --- | --- | --- | --- |
+| random | 0.464 | 0.689 [0.668, 0.711] | 0.774 | 0.236 | 0.075 |
+| static | 0.554 | 0.765 [0.746, 0.784] | 0.838 | 0.154 | 0.080 |
+| static_global | 0.529 | 0.765 [0.745, 0.785] | 0.838 | 0.150 | 0.084 |
+| greedy_ig | 0.704 | 0.835 [0.819, 0.851] | 0.879 | 0.104 | 0.061 |
+| greedy_top5 | 0.641 | 0.827 [0.810, 0.843] | 0.871 | 0.112 | 0.061 |
+
+Paired R@5 gaps:
+
+| contrast | subsumed | exact | exact - subsumed |
+| --- | --- | --- | --- |
+| greedy_ig - static | +0.080 [+0.066, +0.095] | +0.070 [+0.056, +0.084] | -0.010 [-0.019, -0.001] |
+| greedy_ig - static_global | +0.195 [+0.174, +0.216] | +0.070 [+0.054, +0.085] | -0.125 [-0.143, -0.108] |
+| static - static_global | +0.115 [+0.095, +0.135] | -0.000 [-0.015, +0.015] | -0.115 [-0.133, -0.098] |
+| greedy_top5 - greedy_ig | +0.005 [-0.006, +0.015] | -0.009 [-0.018, +0.001] | -0.014 [-0.021, -0.007] |
+
+Reading:
+- greedy_ig's lead over static is mostly question-selection skill. The
+  exact ablation removes about 12% of it (0.010 of 0.080) and it stays at
+  +0.070 with a CI clear of zero.
+- The incidental-finding mechanism accounts for all of static's lead over
+  static_global (0.115 to 0.000). The adaptive candidate pool helps static
+  by steering it away from broad organ-system questions that spurious
+  findings turn present.
+- greedy_top5 and greedy_ig tie on R@5. greedy_ig is ahead on R@1 (0.673
+  versus 0.617).
+
+## Flat Naive Bayes fit (2026-12-04)
+Same procedure as the ontology fit: 100 dev cases, common-noise answers,
+greedy_ig, 10 questions, 64 settings. Grid p_hit {0.70, 0.80, 0.90, 0.95},
+p_fa {0.01, 0.05, 0.10, 0.20}, u {0.05, 0.10, 0.20, 0.30}. Full table in
+results/fit_flat.json. Took 3143 s.
+
+Chosen: p_hit=0.70, p_fa=0.20, u=0.2 (mean LL per case -9.0600).
+
+| rank | mean LL | p_hit | p_fa | u |
+| --- | --- | --- | --- | --- |
+| 1 | -9.0600 | 0.70 | 0.20 | 0.2 |
+| 2 | -9.1832 | 0.80 | 0.10 | 0.2 |
+| 3 | -9.1906 | 0.80 | 0.20 | 0.2 |
+| 4 | -9.2060 | 0.70 | 0.10 | 0.2 |
+| 5 | -9.3130 | 0.70 | 0.20 | 0.3 |
+
+p_hit and p_fa both land on grid edges, as eps does for the ontology model.
+Neither model's optimum is bracketed. Log-likelihoods are not comparable
+across the two models, because each model's greedy policy asks different
+questions.

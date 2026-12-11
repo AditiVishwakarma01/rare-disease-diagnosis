@@ -1,0 +1,22 @@
+  random         5000 episodes in 190.8s
+  static         5000 episodes in 175.7s
+  static_global  5000 episodes in 201.2s
+  greedy_ig      5000 episodes in 430.2s
+  greedy_top5    5000 episodes in 432.9s
+wrote results/e1_exact.json (28.3 MB, asked lists kept)
+policy          recall@1  recall@5 recall@10       mrr median_ra questions top5_cens top5_exit
+random             0.464     0.689     0.774     0.569     2.000     5.731     0.236     0.075
+static             0.554     0.765     0.838     0.650     1.000     4.665     0.154     0.080
+static_global      0.529     0.765     0.838     0.636     1.000     4.519     0.150     0.084
+greedy_ig          0.704     0.835     0.879     0.765     1.000     3.935     0.104     0.061
+greedy_top5        0.641     0.827     0.871     0.725     1.000     3.998     0.112     0.061
+seed_only_recall@10 = 0.542
+
+R@5, mean over seeds per case, 95% bootstrap CI over cases:
+  random         0.689 [0.668, 0.711]
+  static         0.765 [0.746, 0.784]
+  static_global  0.765 [0.745, 0.785]
+  greedy_ig      0.835 [0.819, 0.851]
+  greedy_top5    0.827 [0.810, 0.843]
+
+paired delta R@5 greedy_ig - random: +0.146 [+0.131, +0.160]

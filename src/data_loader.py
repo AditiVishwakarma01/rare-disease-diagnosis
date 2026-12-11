@@ -83,6 +83,8 @@ def build(hpoa="data/raw/phenotype.hpoa") -> KnowledgeBase:
     rows_total = rows_kept = 0
     dropped_unknown_term = dropped_not = dropped_aspect = 0
     no_freq = 0
+    dropped_zero_freq = 0
+    merged_duplicates = 0   # repeat (disease, term) rows folded into one pair
 
     per_disease = {}      # omim id -> {term: freq}
     names = {}
@@ -108,9 +110,12 @@ def build(hpoa="data/raw/phenotype.hpoa") -> KnowledgeBase:
                 no_freq += 1
             f = min(parse_frequency(r.get("frequency", "")), FREQ_CEILING)
             if f <= 0:
+                dropped_zero_freq += 1
                 continue
-            per_disease.setdefault(did, {})[term] = max(
-                per_disease.get(did, {}).get(term, 0.0), f)
+            prof = per_disease.setdefault(did, {})
+            if term in prof:
+                merged_duplicates += 1
+            prof[term] = max(prof.get(term, 0.0), f)
             names.setdefault(did, r.get("disease_name", ""))
             rows_kept += 1
 
@@ -138,6 +143,13 @@ def build(hpoa="data/raw/phenotype.hpoa") -> KnowledgeBase:
         "omim_diseases_kept": len(disease_order),
         "terms_used": len(term_order),
         "rows_no_frequency": no_freq,
+        "dropped_zero_frequency": dropped_zero_freq,
+        # rows_kept - merged_duplicate_rows = pairs_before_min_terms
+        # pairs_before_min_terms - pairs_dropped_min_terms = pairs_kept
+        "merged_duplicate_rows": merged_duplicates,
+        "pairs_before_min_terms": sum(len(p) for p in per_disease.values()),
+        "pairs_dropped_min_terms": sum(len(p) for d, p in per_disease.items() if d not in kept),
+        "pairs_kept": int(L.nnz),
         "dropped_aspect_not_P": dropped_aspect,
         "dropped_qualifier_NOT": dropped_not,
         "dropped_unknown_term": dropped_unknown_term,

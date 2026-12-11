@@ -1,0 +1,4706 @@
+{
+ "experiment": "E4c development pilot: exact depth-2 expectimax ceiling",
+ "config": {
+  "budget": 5,
+  "k": 20,
+  "run_seeds": [
+   20261204,
+   20261205
+  ],
+  "n_cases": 30,
+  "model": "BayesianBeliefModel",
+  "model_params": {
+   "beta": 0.01,
+   "eps": 0.05,
+   "u": 0.3
+  },
+  "sim_params": {
+   "lam": 0.15,
+   "eps": 0.05,
+   "u": 0.2,
+   "n_seeds": 3
+  },
+  "split": "development",
+  "purpose": "quick development check with parity-tested fast candidate generator; not final validation or held-out test evaluation",
+  "candidate_generator": "FastCandidateGenerator (parity checked on 60 states)",
+  "fit_file": "results/fitted_params_dev.json",
+  "u_sensitivity_file": "results/u_sensitivity_dev.json",
+  "distinct_diseases": true,
+  "mcts_simulations": 10,
+  "mcts_depth": 2,
+  "bootstrap_unit": "case; average over the two run seeds within each case",
+  "bootstrap_replicates": 1000,
+  "pilot_file": "results/mcts_dev_fastcand.json",
+  "case_seed": 20261204,
+  "case_rng_seed": 20261205,
+  "expectimax_candidate_k": 20,
+  "bootstrap_seed": 20261223
+ },
+ "checks": {
+  "cases_match_pilot": true,
+  "greedy_ig_reproduces_pilot_exactly": true,
+  "greedy_top5_reproduces_pilot_exactly": true,
+  "mcts_replay_matches_recorded_choice": [
+   300,
+   300
+  ]
+ },
+ "summary": {
+  "greedy_ig": {
+   "questions_to_top5": {
+    "estimate": 2.566666666666667,
+    "ci95_low": 1.8829166666666666,
+    "ci95_high": 3.35
+   },
+   "recall@5": {
+    "estimate": 0.4666666666666667,
+    "ci95_low": 0.31666666666666665,
+    "ci95_high": 0.6166666666666667
+   },
+   "recall@1": {
+    "estimate": 0.31666666666666665,
+    "ci95_low": 0.18333333333333332,
+    "ci95_high": 0.45
+   },
+   "top5_censored_frac": 0.38333333333333336
+  },
+  "greedy_top5": {
+   "questions_to_top5": {
+    "estimate": 2.6333333333333333,
+    "ci95_low": 1.8833333333333333,
+    "ci95_high": 3.3666666666666667
+   },
+   "recall@5": {
+    "estimate": 0.5166666666666667,
+    "ci95_low": 0.35,
+    "ci95_high": 0.6666666666666666
+   },
+   "recall@1": {
+    "estimate": 0.25,
+    "ci95_low": 0.11666666666666667,
+    "ci95_high": 0.38333333333333336
+   },
+   "top5_censored_frac": 0.36666666666666664
+  },
+  "mcts": {
+   "questions_to_top5": {
+    "estimate": 2.9,
+    "ci95_low": 2.05,
+    "ci95_high": 3.683333333333333
+   },
+   "recall@5": {
+    "estimate": 0.48333333333333334,
+    "ci95_low": 0.3333333333333333,
+    "ci95_high": 0.6333333333333333
+   },
+   "recall@1": {
+    "estimate": 0.2833333333333333,
+    "ci95_low": 0.15,
+    "ci95_high": 0.4166666666666667
+   },
+   "top5_censored_frac": 0.4666666666666667
+  },
+  "expectimax": {
+   "questions_to_top5": {
+    "estimate": 2.5833333333333335,
+    "ci95_low": 1.8333333333333333,
+    "ci95_high": 3.367083333333333
+   },
+   "recall@5": {
+    "estimate": 0.5166666666666667,
+    "ci95_low": 0.36666666666666664,
+    "ci95_high": 0.6666666666666666
+   },
+   "recall@1": {
+    "estimate": 0.21666666666666667,
+    "ci95_low": 0.08333333333333333,
+    "ci95_high": 0.36666666666666664
+   },
+   "top5_censored_frac": 0.38333333333333336
+  }
+ },
+ "paired": {
+  "mcts_minus_greedy_ig": {
+   "questions_to_top5": {
+    "a_minus_b": 0.3333333333333333,
+    "ci95_low": 0.03291666666666669,
+    "ci95_high": 0.7166666666666667,
+    "cases_a_better": 1,
+    "cases_tied": 24,
+    "cases_b_better": 5,
+    "better_when": "lower"
+   },
+   "recall@5": {
+    "a_minus_b": 0.016666666666666666,
+    "ci95_low": -0.06666666666666667,
+    "ci95_high": 0.08333333333333333,
+    "cases_a_better": 3,
+    "cases_tied": 25,
+    "cases_b_better": 2,
+    "better_when": "higher"
+   },
+   "recall@1": {
+    "a_minus_b": -0.03333333333333333,
+    "ci95_low": -0.11666666666666667,
+    "ci95_high": 0.03333333333333333,
+    "cases_a_better": 2,
+    "cases_tied": 24,
+    "cases_b_better": 4,
+    "better_when": "higher"
+   }
+  },
+  "expectimax_minus_greedy_ig": {
+   "questions_to_top5": {
+    "a_minus_b": 0.016666666666666666,
+    "ci95_low": -0.1,
+    "ci95_high": 0.15,
+    "cases_a_better": 2,
+    "cases_tied": 26,
+    "cases_b_better": 2,
+    "better_when": "lower"
+   },
+   "recall@5": {
+    "a_minus_b": 0.05,
+    "ci95_low": 0.0,
+    "ci95_high": 0.11666666666666667,
+    "cases_a_better": 3,
+    "cases_tied": 27,
+    "cases_b_better": 0,
+    "better_when": "higher"
+   },
+   "recall@1": {
+    "a_minus_b": -0.1,
+    "ci95_low": -0.21708333333333332,
+    "ci95_high": 0.016666666666666666,
+    "cases_a_better": 2,
+    "cases_tied": 22,
+    "cases_b_better": 6,
+    "better_when": "higher"
+   }
+  },
+  "expectimax_minus_mcts": {
+   "questions_to_top5": {
+    "a_minus_b": -0.31666666666666665,
+    "ci95_low": -0.6504166666666666,
+    "ci95_high": -0.03333333333333333,
+    "cases_a_better": 5,
+    "cases_tied": 25,
+    "cases_b_better": 0,
+    "better_when": "lower"
+   },
+   "recall@5": {
+    "a_minus_b": 0.03333333333333333,
+    "ci95_low": -0.03333333333333333,
+    "ci95_high": 0.1,
+    "cases_a_better": 3,
+    "cases_tied": 26,
+    "cases_b_better": 1,
+    "better_when": "higher"
+   },
+   "recall@1": {
+    "a_minus_b": -0.06666666666666667,
+    "ci95_low": -0.20041666666666666,
+    "ci95_high": 0.06666666666666667,
+    "cases_a_better": 4,
+    "cases_tied": 20,
+    "cases_b_better": 6,
+    "better_when": "higher"
+   }
+  },
+  "expectimax_minus_greedy_top5": {
+   "questions_to_top5": {
+    "a_minus_b": -0.05,
+    "ci95_low": -0.2670833333333333,
+    "ci95_high": 0.15,
+    "cases_a_better": 2,
+    "cases_tied": 25,
+    "cases_b_better": 3,
+    "better_when": "lower"
+   },
+   "recall@5": {
+    "a_minus_b": 0.0,
+    "ci95_low": -0.1,
+    "ci95_high": 0.1,
+    "cases_a_better": 3,
+    "cases_tied": 23,
+    "cases_b_better": 4,
+    "better_when": "higher"
+   },
+   "recall@1": {
+    "a_minus_b": -0.03333333333333333,
+    "ci95_low": -0.1,
+    "ci95_high": 0.03333333333333333,
+    "cases_a_better": 1,
+    "cases_tied": 26,
+    "cases_b_better": 3,
+    "better_when": "higher"
+   }
+  },
+  "greedy_top5_minus_greedy_ig": {
+   "questions_to_top5": {
+    "a_minus_b": 0.06666666666666667,
+    "ci95_low": -0.11666666666666667,
+    "ci95_high": 0.3,
+    "cases_a_better": 3,
+    "cases_tied": 25,
+    "cases_b_better": 2,
+    "better_when": "lower"
+   },
+   "recall@5": {
+    "a_minus_b": 0.05,
+    "ci95_low": -0.05,
+    "ci95_high": 0.13333333333333333,
+    "cases_a_better": 5,
+    "cases_tied": 24,
+    "cases_b_better": 1,
+    "better_when": "higher"
+   },
+   "recall@1": {
+    "a_minus_b": -0.06666666666666667,
+    "ci95_low": -0.21666666666666667,
+    "ci95_high": 0.05,
+    "cases_a_better": 4,
+    "cases_tied": 20,
+    "cases_b_better": 6,
+    "better_when": "higher"
+   }
+  }
+ },
+ "divergence": {
+  "expectimax_vs_greedy_ig_steps": [
+   210,
+   300
+  ],
+  "expectimax_vs_greedy_ig_first_question": [
+   46,
+   60
+  ],
+  "expectimax_vs_greedy_top5_steps": [
+   145,
+   300
+  ],
+  "mcts_vs_greedy_ig_steps_replayed": [
+   278,
+   300
+  ],
+  "mcts_vs_greedy_top5_steps_replayed": [
+   282,
+   300
+  ]
+ },
+ "wall_clock_per_decision": {
+  "greedy_ig": {
+   "n_decisions": 300,
+   "mean_s": 0.0026330483401640473,
+   "median_s": 0.0024546455024392344,
+   "p95_s": 0.003551377697294811,
+   "max_s": 0.007269167006597854
+  },
+  "greedy_top5": {
+   "n_decisions": 300,
+   "mean_s": 0.002419018200307619,
+   "median_s": 0.0025421250029467046,
+   "p95_s": 0.003022618754039286,
+   "max_s": 0.003305666003143415
+  },
+  "mcts": {
+   "n_decisions": 300,
+   "mean_s": 0.053946411529711136,
+   "median_s": 0.05433425050432561,
+   "p95_s": 0.06607188784546451,
+   "max_s": 0.11093920799612533,
+   "source": "replay of recorded states, choices discarded"
+  },
+  "expectimax": {
+   "n_decisions": 300,
+   "mean_s": 0.3206796765164957,
+   "median_s": 0.32270343749405583,
+   "p95_s": 0.41025884969931214,
+   "max_s": 0.6019761670031585
+  }
+ },
+ "episodes": {
+  "expectimax": [
+   {
+    "run_seed": 20261204,
+    "case_idx": 0,
+    "disease_id": "OMIM:619367",
+    "seeds": [
+     "HP:0000969",
+     "HP:0002086",
+     "HP:0000951"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "absent"
+     ],
+     [
+      "HP:0002719",
+      "absent"
+     ],
+     [
+      "HP:0030680",
+      "unknown"
+     ],
+     [
+      "HP:0001627",
+      "absent"
+     ],
+     [
+      "HP:0001155",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     54.0,
+     30.0,
+     19.0,
+     19.0,
+     10.0,
+     58.0
+    ],
+    "final_rank": 58.0,
+    "decisions": [
+     {
+      "seconds": 0.4044344579888275,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0001871",
+      "greedy_top5": "HP:0001871"
+     },
+     {
+      "seconds": 0.3613347920036176,
+      "chosen": "HP:0002719",
+      "greedy_ig": "HP:0002719",
+      "greedy_top5": "HP:0002719"
+     },
+     {
+      "seconds": 0.3361281669931486,
+      "chosen": "HP:0030680",
+      "greedy_ig": "HP:0030680",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.3252764589997241,
+      "chosen": "HP:0001627",
+      "greedy_ig": "HP:0001627",
+      "greedy_top5": "HP:0001627"
+     },
+     {
+      "seconds": 0.32114229099533986,
+      "chosen": "HP:0001155",
+      "greedy_ig": "HP:0001155",
+      "greedy_top5": "HP:0001155"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 1,
+    "disease_id": "OMIM:618180",
+    "seeds": [
+     "HP:0000164",
+     "HP:0000152",
+     "HP:0000234"
+    ],
+    "asked": [
+     [
+      "HP:0001760",
+      "unknown"
+     ],
+     [
+      "HP:0001367",
+      "unknown"
+     ],
+     [
+      "HP:0011805",
+      "absent"
+     ],
+     [
+      "HP:0000377",
+      "absent"
+     ],
+     [
+      "HP:0009804",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     45.0,
+     45.0,
+     45.0,
+     27.0,
+     14.0,
+     12.0
+    ],
+    "final_rank": 12.0,
+    "decisions": [
+     {
+      "seconds": 0.34633912499703,
+      "chosen": "HP:0001760",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001760"
+     },
+     {
+      "seconds": 0.3361275420029415,
+      "chosen": "HP:0001367",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001367"
+     },
+     {
+      "seconds": 0.3385970829986036,
+      "chosen": "HP:0011805",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000377"
+     },
+     {
+      "seconds": 0.30380566700478084,
+      "chosen": "HP:0000377",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000377"
+     },
+     {
+      "seconds": 0.26994287500565406,
+      "chosen": "HP:0009804",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0009804"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 2,
+    "disease_id": "OMIM:615282",
+    "seeds": [
+     "HP:0001557",
+     "HP:0000152",
+     "HP:0009815"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "present"
+     ],
+     [
+      "HP:0001510",
+      "present"
+     ],
+     [
+      "HP:0000119",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0004322",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     4.0,
+     2.0,
+     2.0,
+     1.0,
+     1.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.3667001659923699,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0011927"
+     },
+     {
+      "seconds": 0.3806471249990864,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0000119",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.4031073750084033,
+      "chosen": "HP:0000119",
+      "greedy_ig": "HP:0000708",
+      "greedy_top5": "HP:0000119"
+     },
+     {
+      "seconds": 0.3421773750014836,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0000750",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.3262499580014264,
+      "chosen": "HP:0004322",
+      "greedy_ig": "HP:0001511",
+      "greedy_top5": "HP:0004322"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 3,
+    "disease_id": "OMIM:245348",
+    "seeds": [
+     "HP:0003287",
+     "HP:0012103",
+     "HP:0000924"
+    ],
+    "asked": [
+     [
+      "HP:0000496",
+      "present"
+     ],
+     [
+      "HP:0002500",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "unknown"
+     ],
+     [
+      "HP:0011923",
+      "absent"
+     ],
+     [
+      "HP:0008972",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     88.5,
+     43.0,
+     29.0,
+     29.0,
+     15.0,
+     7.0
+    ],
+    "final_rank": 7.0,
+    "decisions": [
+     {
+      "seconds": 0.32660608300648164,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.3247940829896834,
+      "chosen": "HP:0002500",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0002500"
+     },
+     {
+      "seconds": 0.2976712500094436,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.3021692920010537,
+      "chosen": "HP:0011923",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.33747379199485295,
+      "chosen": "HP:0008972",
+      "greedy_ig": "HP:0008972",
+      "greedy_top5": "HP:0008972"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 4,
+    "disease_id": "OMIM:616394",
+    "seeds": [
+     "HP:0000479",
+     "HP:0000543",
+     "HP:0030629"
+    ],
+    "asked": [
+     [
+      "HP:0000512",
+      "unknown"
+     ],
+     [
+      "HP:0000550",
+      "absent"
+     ],
+     [
+      "HP:0007843",
+      "present"
+     ],
+     [
+      "HP:0001123",
+      "absent"
+     ],
+     [
+      "HP:0000496",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     4.0,
+     4.0,
+     2.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.21745820899377577,
+      "chosen": "HP:0000512",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0000512"
+     },
+     {
+      "seconds": 0.2101336669875309,
+      "chosen": "HP:0000550",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0000546"
+     },
+     {
+      "seconds": 0.2095387919980567,
+      "chosen": "HP:0007843",
+      "greedy_ig": "HP:0000662",
+      "greedy_top5": "HP:0007843"
+     },
+     {
+      "seconds": 0.17062887499923818,
+      "chosen": "HP:0001123",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0001123"
+     },
+     {
+      "seconds": 0.18693999999959487,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0012426",
+      "greedy_top5": "HP:0000662"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 5,
+    "disease_id": "OMIM:610992",
+    "seeds": [
+     "HP:0001276",
+     "HP:0000961",
+     "HP:0003808"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0001288",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "present"
+     ],
+     [
+      "HP:0001249",
+      "absent"
+     ],
+     [
+      "HP:0002500",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     11.0,
+     5.0,
+     4.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "final_rank": 3.0,
+    "decisions": [
+     {
+      "seconds": 0.3286053330084542,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0000271"
+     },
+     {
+      "seconds": 0.2601250000006985,
+      "chosen": "HP:0001288",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001288"
+     },
+     {
+      "seconds": 0.24364395800512284,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.250890666997293,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.2452987089927774,
+      "chosen": "HP:0002500",
+      "greedy_ig": "HP:0011968",
+      "greedy_top5": "HP:0000496"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 6,
+    "disease_id": "OMIM:618916",
+    "seeds": [
+     "HP:0001263",
+     "HP:0006482",
+     "HP:0000534"
+    ],
+    "asked": [
+     [
+      "HP:0001252",
+      "absent"
+     ],
+     [
+      "HP:0002463",
+      "absent"
+     ],
+     [
+      "HP:0100840",
+      "present"
+     ],
+     [
+      "HP:0030084",
+      "absent"
+     ],
+     [
+      "HP:0200102",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     66.0,
+     23.0,
+     14.0,
+     62.0,
+     49.0,
+     34.0
+    ],
+    "final_rank": 34.0,
+    "decisions": [
+     {
+      "seconds": 0.3651145420008106,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.46696825000981335,
+      "chosen": "HP:0002463",
+      "greedy_ig": "HP:0002463",
+      "greedy_top5": "HP:0100840"
+     },
+     {
+      "seconds": 0.33765066700289026,
+      "chosen": "HP:0100840",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0100840"
+     },
+     {
+      "seconds": 0.33240733300044667,
+      "chosen": "HP:0030084",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0000218"
+     },
+     {
+      "seconds": 0.3117427919933107,
+      "chosen": "HP:0200102",
+      "greedy_ig": "HP:0000689",
+      "greedy_top5": "HP:0000689"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 7,
+    "disease_id": "OMIM:618187",
+    "seeds": [
+     "HP:0000078",
+     "HP:0004349",
+     "HP:0008232"
+    ],
+    "asked": [
+     [
+      "HP:0000140",
+      "present"
+     ],
+     [
+      "HP:0011969",
+      "absent"
+     ],
+     [
+      "HP:0000789",
+      "absent"
+     ],
+     [
+      "HP:0001507",
+      "present"
+     ],
+     [
+      "HP:0004325",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     6.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "final_rank": 3.0,
+    "decisions": [
+     {
+      "seconds": 0.2858173330023419,
+      "chosen": "HP:0000140",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000032"
+     },
+     {
+      "seconds": 0.24622908400488086,
+      "chosen": "HP:0011969",
+      "greedy_ig": "HP:0031103",
+      "greedy_top5": "HP:0000812"
+     },
+     {
+      "seconds": 0.25647100000060163,
+      "chosen": "HP:0000789",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0031103"
+     },
+     {
+      "seconds": 0.2578012080048211,
+      "chosen": "HP:0001507",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.3246016249904642,
+      "chosen": "HP:0004325",
+      "greedy_ig": "HP:0004325",
+      "greedy_top5": "HP:0004325"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 8,
+    "disease_id": "OMIM:617836",
+    "seeds": [
+     "HP:0001249",
+     "HP:0000750",
+     "HP:0002353"
+    ],
+    "asked": [
+     [
+      "HP:0020219",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0001344",
+      "absent"
+     ],
+     [
+      "HP:0000708",
+      "absent"
+     ],
+     [
+      "HP:0001251",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     129.5,
+     163.5,
+     83.5,
+     50.5,
+     24.0,
+     24.0
+    ],
+    "final_rank": 24.0,
+    "decisions": [
+     {
+      "seconds": 0.3477439999987837,
+      "chosen": "HP:0020219",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001288"
+     },
+     {
+      "seconds": 0.3663435420021415,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0000708"
+     },
+     {
+      "seconds": 0.3067653329926543,
+      "chosen": "HP:0001344",
+      "greedy_ig": "HP:0000708",
+      "greedy_top5": "HP:0001344"
+     },
+     {
+      "seconds": 0.3123200419940986,
+      "chosen": "HP:0000708",
+      "greedy_ig": "HP:0100022",
+      "greedy_top5": "HP:0100022"
+     },
+     {
+      "seconds": 0.3468640419887379,
+      "chosen": "HP:0001251",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 9,
+    "disease_id": "OMIM:608930",
+    "seeds": [
+     "HP:0031703",
+     "HP:0000152",
+     "HP:0003457"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0000951",
+      "absent"
+     ],
+     [
+      "HP:0011805",
+      "absent"
+     ],
+     [
+      "HP:0000377",
+      "present"
+     ],
+     [
+      "HP:0000478",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     5.0,
+     2.0,
+     2.0,
+     253.0,
+     247.0,
+     223.0
+    ],
+    "final_rank": 223.0,
+    "decisions": [
+     {
+      "seconds": 0.3744475840067025,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.3216302919900045,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0001627"
+     },
+     {
+      "seconds": 0.26718166600039694,
+      "chosen": "HP:0011805",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0011805"
+     },
+     {
+      "seconds": 0.2574817080021603,
+      "chosen": "HP:0000377",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0000478"
+     },
+     {
+      "seconds": 0.2685700000001816,
+      "chosen": "HP:0000478",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0000478"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 10,
+    "disease_id": "OMIM:101800",
+    "seeds": [
+     "HP:0000153",
+     "HP:0001155",
+     "HP:0001760"
+    ],
+    "asked": [
+     [
+      "HP:0001999",
+      "absent"
+     ],
+     [
+      "HP:0011927",
+      "present"
+     ],
+     [
+      "HP:0003026",
+      "present"
+     ],
+     [
+      "HP:0009826",
+      "unknown"
+     ],
+     [
+      "HP:0001832",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     167.0,
+     83.0,
+     29.0,
+     13.0,
+     13.0,
+     9.0
+    ],
+    "final_rank": 9.0,
+    "decisions": [
+     {
+      "seconds": 0.37977870799659286,
+      "chosen": "HP:0001999",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.3359402080095606,
+      "chosen": "HP:0011927",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0011927"
+     },
+     {
+      "seconds": 0.33556766700348817,
+      "chosen": "HP:0003026",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000164"
+     },
+     {
+      "seconds": 0.3335464160045376,
+      "chosen": "HP:0009826",
+      "greedy_ig": "HP:0009826",
+      "greedy_top5": "HP:0009826"
+     },
+     {
+      "seconds": 0.3330501249874942,
+      "chosen": "HP:0001832",
+      "greedy_ig": "HP:0001832",
+      "greedy_top5": "HP:0000347"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 11,
+    "disease_id": "OMIM:619063",
+    "seeds": [
+     "HP:0100022",
+     "HP:0002375",
+     "HP:0002374"
+    ],
+    "asked": [
+     [
+      "HP:0002071",
+      "unknown"
+     ],
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0002067",
+      "present"
+     ],
+     [
+      "HP:0002063",
+      "absent"
+     ],
+     [
+      "HP:0001288",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     6.0,
+     6.0,
+     4.0,
+     2.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.30640408300678246,
+      "chosen": "HP:0002071",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.30355970800155774,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.2985970830050064,
+      "chosen": "HP:0002067",
+      "greedy_ig": "HP:0001626",
+      "greedy_top5": "HP:0001288"
+     },
+     {
+      "seconds": 0.27347145800013095,
+      "chosen": "HP:0002063",
+      "greedy_ig": "HP:0002134",
+      "greedy_top5": "HP:0002063"
+     },
+     {
+      "seconds": 0.27049620800244156,
+      "chosen": "HP:0001288",
+      "greedy_ig": "HP:0040014",
+      "greedy_top5": "HP:0001288"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 12,
+    "disease_id": "OMIM:214110",
+    "seeds": [
+     "HP:0002683",
+     "HP:0007703",
+     "HP:0001840"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0012758",
+      "absent"
+     ],
+     [
+      "HP:0030680",
+      "present"
+     ],
+     [
+      "HP:0005105",
+      "absent"
+     ],
+     [
+      "HP:0002240",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     1.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.3559871670004213,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0000119",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.3059719590091845,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0012758"
+     },
+     {
+      "seconds": 0.2823028749990044,
+      "chosen": "HP:0030680",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0030680"
+     },
+     {
+      "seconds": 0.304043708005338,
+      "chosen": "HP:0005105",
+      "greedy_ig": "HP:0005105",
+      "greedy_top5": "HP:0005105"
+     },
+     {
+      "seconds": 0.2852746249991469,
+      "chosen": "HP:0002240",
+      "greedy_ig": "HP:0034392",
+      "greedy_top5": "HP:0002240"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 13,
+    "disease_id": "OMIM:618748",
+    "seeds": [
+     "HP:0000508",
+     "HP:0000707",
+     "HP:0001999"
+    ],
+    "asked": [
+     [
+      "HP:0000951",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0011297",
+      "unknown"
+     ],
+     [
+      "HP:0011968",
+      "absent"
+     ],
+     [
+      "HP:0001438",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     113.0,
+     67.0,
+     65.0,
+     65.0,
+     137.0,
+     127.0
+    ],
+    "final_rank": 127.0,
+    "decisions": [
+     {
+      "seconds": 0.41261754199513234,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0030680"
+     },
+     {
+      "seconds": 0.41937575000338256,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.32198220799909905,
+      "chosen": "HP:0011297",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0011968"
+     },
+     {
+      "seconds": 0.3169002909999108,
+      "chosen": "HP:0011968",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0011968"
+     },
+     {
+      "seconds": 0.3262717089965008,
+      "chosen": "HP:0001438",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001438"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 14,
+    "disease_id": "OMIM:621424",
+    "seeds": [
+     "HP:0002121",
+     "HP:0000716",
+     "HP:0001260"
+    ],
+    "asked": [
+     [
+      "HP:0100543",
+      "present"
+     ],
+     [
+      "HP:0001252",
+      "absent"
+     ],
+     [
+      "HP:0011147",
+      "unknown"
+     ],
+     [
+      "HP:0000741",
+      "present"
+     ],
+     [
+      "HP:0002321",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     2.0,
+     2.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.28524820899474435,
+      "chosen": "HP:0100543",
+      "greedy_ig": "HP:0002500",
+      "greedy_top5": "HP:0001276"
+     },
+     {
+      "seconds": 0.28607000000192784,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001252"
+     },
+     {
+      "seconds": 0.24533541599521413,
+      "chosen": "HP:0011147",
+      "greedy_ig": "HP:0011147",
+      "greedy_top5": "HP:0000820"
+     },
+     {
+      "seconds": 0.24224058298568707,
+      "chosen": "HP:0000741",
+      "greedy_ig": "HP:0030784",
+      "greedy_top5": "HP:0000820"
+     },
+     {
+      "seconds": 0.23762125000939704,
+      "chosen": "HP:0002321",
+      "greedy_ig": "HP:0033689",
+      "greedy_top5": "HP:0012531"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 15,
+    "disease_id": "OMIM:612998",
+    "seeds": [
+     "HP:0003560",
+     "HP:0001671",
+     "HP:0001627"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0000478",
+      "absent"
+     ],
+     [
+      "HP:0011675",
+      "present"
+     ],
+     [
+      "HP:0031546",
+      "absent"
+     ],
+     [
+      "HP:0001638",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     2.0,
+     2.0,
+     1.0,
+     27.0,
+     18.0,
+     13.0
+    ],
+    "final_rank": 13.0,
+    "decisions": [
+     {
+      "seconds": 0.3723827499925392,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0040064",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.31913920800434425,
+      "chosen": "HP:0000478",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0000478"
+     },
+     {
+      "seconds": 0.2760912079975242,
+      "chosen": "HP:0011675",
+      "greedy_ig": "HP:0001510",
+      "greedy_top5": "HP:0001631"
+     },
+     {
+      "seconds": 0.2735330830037128,
+      "chosen": "HP:0031546",
+      "greedy_ig": "HP:0031546",
+      "greedy_top5": "HP:0031546"
+     },
+     {
+      "seconds": 0.2679039579961682,
+      "chosen": "HP:0001638",
+      "greedy_ig": "HP:0001638",
+      "greedy_top5": "HP:0001638"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 16,
+    "disease_id": "OMIM:610805",
+    "seeds": [
+     "HP:0000069",
+     "HP:0000074",
+     "HP:0000079"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0001939",
+      "absent"
+     ],
+     [
+      "HP:0000924",
+      "absent"
+     ],
+     [
+      "HP:0000076",
+      "absent"
+     ],
+     [
+      "HP:0000078",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     14.0,
+     7.0,
+     5.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.34995229200285394,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001760"
+     },
+     {
+      "seconds": 0.31146366700704675,
+      "chosen": "HP:0001939",
+      "greedy_ig": "HP:0001939",
+      "greedy_top5": "HP:0001939"
+     },
+     {
+      "seconds": 0.2691238749976037,
+      "chosen": "HP:0000924",
+      "greedy_ig": "HP:0000924",
+      "greedy_top5": "HP:0000924"
+     },
+     {
+      "seconds": 0.2102887500077486,
+      "chosen": "HP:0000076",
+      "greedy_ig": "HP:0000077",
+      "greedy_top5": "HP:0000076"
+     },
+     {
+      "seconds": 0.20773458400799427,
+      "chosen": "HP:0000078",
+      "greedy_ig": "HP:0000077",
+      "greedy_top5": "HP:0001561"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 17,
+    "disease_id": "OMIM:309560",
+    "seeds": [
+     "HP:0003011",
+     "HP:0001258",
+     "HP:0000707"
+    ],
+    "asked": [
+     [
+      "HP:0001324",
+      "present"
+     ],
+     [
+      "HP:0000478",
+      "absent"
+     ],
+     [
+      "HP:0003202",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "present"
+     ],
+     [
+      "HP:0000750",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     115.0,
+     873.0,
+     519.0,
+     347.0,
+     89.0,
+     68.0
+    ],
+    "final_rank": 68.0,
+    "decisions": [
+     {
+      "seconds": 0.29425566700228956,
+      "chosen": "HP:0001324",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001347"
+     },
+     {
+      "seconds": 0.2727744590083603,
+      "chosen": "HP:0000478",
+      "greedy_ig": "HP:0001347",
+      "greedy_top5": "HP:0003202"
+     },
+     {
+      "seconds": 0.26116608300071675,
+      "chosen": "HP:0003202",
+      "greedy_ig": "HP:0001347",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.26764200000616256,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001347",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.27304695900238585,
+      "chosen": "HP:0000750",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000750"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 18,
+    "disease_id": "OMIM:618497",
+    "seeds": [
+     "HP:0004305",
+     "HP:0000707",
+     "HP:0002376"
+    ],
+    "asked": [
+     [
+      "HP:0000496",
+      "present"
+     ],
+     [
+      "HP:0001510",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "absent"
+     ],
+     [
+      "HP:0001252",
+      "present"
+     ],
+     [
+      "HP:0001270",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     23.0,
+     18.0,
+     9.0,
+     6.0,
+     4.0,
+     15.0
+    ],
+    "final_rank": 15.0,
+    "decisions": [
+     {
+      "seconds": 0.35071683301066514,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000234"
+     },
+     {
+      "seconds": 0.36267141699499916,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.3357841249962803,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0002493"
+     },
+     {
+      "seconds": 0.3042041250009788,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001337"
+     },
+     {
+      "seconds": 0.3310146250005346,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001270"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 19,
+    "disease_id": "OMIM:237300",
+    "seeds": [
+     "HP:0004325",
+     "HP:0001251",
+     "HP:0000969"
+    ],
+    "asked": [
+     [
+      "HP:0100022",
+      "unknown"
+     ],
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0000496",
+      "absent"
+     ],
+     [
+      "HP:0001252",
+      "present"
+     ],
+     [
+      "HP:0002240",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     12.5,
+     12.5,
+     5.5,
+     5.5,
+     33.0,
+     23.0
+    ],
+    "final_rank": 23.0,
+    "decisions": [
+     {
+      "seconds": 0.39436129199748393,
+      "chosen": "HP:0100022",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0100022"
+     },
+     {
+      "seconds": 0.3928253750054864,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.3888323749997653,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001252"
+     },
+     {
+      "seconds": 0.3239496250025695,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001903"
+     },
+     {
+      "seconds": 0.3108351249975385,
+      "chosen": "HP:0002240",
+      "greedy_ig": "HP:0002240",
+      "greedy_top5": "HP:0002910"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 20,
+    "disease_id": "OMIM:615022",
+    "seeds": [
+     "HP:0001760",
+     "HP:0001574",
+     "HP:0008064"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0001019",
+      "present"
+     ],
+     [
+      "HP:0007503",
+      "absent"
+     ],
+     [
+      "HP:0000982",
+      "unknown"
+     ],
+     [
+      "HP:0001263",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     11.0,
+     6.0,
+     4.0,
+     3.0,
+     3.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.3540514579945011,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0000271"
+     },
+     {
+      "seconds": 0.28634820799925365,
+      "chosen": "HP:0001019",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0001019"
+     },
+     {
+      "seconds": 0.26327608300198335,
+      "chosen": "HP:0007503",
+      "greedy_ig": "HP:0007431",
+      "greedy_top5": "HP:0004325"
+     },
+     {
+      "seconds": 0.27470570799778216,
+      "chosen": "HP:0000982",
+      "greedy_ig": "HP:0007431",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.3414587080042111,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0007431",
+      "greedy_top5": "HP:0001263"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 21,
+    "disease_id": "OMIM:600121",
+    "seeds": [
+     "HP:0001507",
+     "HP:0001939",
+     "HP:0004325"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "absent"
+     ],
+     [
+      "HP:0001392",
+      "absent"
+     ],
+     [
+      "HP:0005372",
+      "absent"
+     ],
+     [
+      "HP:0001510",
+      "absent"
+     ],
+     [
+      "HP:0001252",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     310.5,
+     136.5,
+     78.5,
+     59.5,
+     125.0,
+     125.0
+    ],
+    "final_rank": 125.0,
+    "decisions": [
+     {
+      "seconds": 0.3852423749922309,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.3175726249901345,
+      "chosen": "HP:0001392",
+      "greedy_ig": "HP:0001392",
+      "greedy_top5": "HP:0001392"
+     },
+     {
+      "seconds": 0.32033129199407995,
+      "chosen": "HP:0005372",
+      "greedy_ig": "HP:0001510",
+      "greedy_top5": "HP:0005372"
+     },
+     {
+      "seconds": 0.3181391249963781,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0001510",
+      "greedy_top5": "HP:0001627"
+     },
+     {
+      "seconds": 0.3007865420076996,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001252"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 22,
+    "disease_id": "OMIM:610644",
+    "seeds": [
+     "HP:0001939",
+     "HP:0002664",
+     "HP:0006480"
+    ],
+    "asked": [
+     [
+      "HP:0002719",
+      "absent"
+     ],
+     [
+      "HP:0001626",
+      "absent"
+     ],
+     [
+      "HP:0001871",
+      "present"
+     ],
+     [
+      "HP:0001903",
+      "present"
+     ],
+     [
+      "HP:0001507",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     1.0,
+     14.0,
+     122.0,
+     72.0
+    ],
+    "final_rank": 72.0,
+    "decisions": [
+     {
+      "seconds": 0.44474991600145586,
+      "chosen": "HP:0002719",
+      "greedy_ig": "HP:0002719",
+      "greedy_top5": "HP:0002719"
+     },
+     {
+      "seconds": 0.37683616699359845,
+      "chosen": "HP:0001626",
+      "greedy_ig": "HP:0002011",
+      "greedy_top5": "HP:0002011"
+     },
+     {
+      "seconds": 0.30686191699351184,
+      "chosen": "HP:0001871",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001871"
+     },
+     {
+      "seconds": 0.311745749990223,
+      "chosen": "HP:0001903",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.3054886250029085,
+      "chosen": "HP:0001507",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001876"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 23,
+    "disease_id": "OMIM:145750",
+    "seeds": [
+     "HP:0001039",
+     "HP:0003119",
+     "HP:0001574"
+    ],
+    "asked": [
+     [
+      "HP:0002240",
+      "absent"
+     ],
+     [
+      "HP:0001510",
+      "absent"
+     ],
+     [
+      "HP:0003011",
+      "absent"
+     ],
+     [
+      "HP:0003077",
+      "present"
+     ],
+     [
+      "HP:0001952",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.35000095899158623,
+      "chosen": "HP:0002240",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.33639712499279995,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.3379740420059534,
+      "chosen": "HP:0003011",
+      "greedy_ig": "HP:0003011",
+      "greedy_top5": "HP:0003011"
+     },
+     {
+      "seconds": 0.31885679200058803,
+      "chosen": "HP:0003077",
+      "greedy_ig": "HP:0000924",
+      "greedy_top5": "HP:0001952"
+     },
+     {
+      "seconds": 0.2823111670004437,
+      "chosen": "HP:0001952",
+      "greedy_ig": "HP:0009125",
+      "greedy_top5": "HP:0009125"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 24,
+    "disease_id": "OMIM:619775",
+    "seeds": [
+     "HP:0002334",
+     "HP:0002269",
+     "HP:0012286"
+    ],
+    "asked": [
+     [
+      "HP:0001250",
+      "unknown"
+     ],
+     [
+      "HP:0001760",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0001939",
+      "unknown"
+     ],
+     [
+      "HP:0000951",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.293731249999837,
+      "chosen": "HP:0001250",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.30217187499511056,
+      "chosen": "HP:0001760",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000252"
+     },
+     {
+      "seconds": 0.2858250839926768,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.27465224999468774,
+      "chosen": "HP:0001939",
+      "greedy_ig": "HP:0001939",
+      "greedy_top5": "HP:0001939"
+     },
+     {
+      "seconds": 0.2679847920080647,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0001321",
+      "greedy_top5": "HP:0000951"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 25,
+    "disease_id": "OMIM:300915",
+    "seeds": [
+     "HP:0000568",
+     "HP:0000481",
+     "HP:0000598"
+    ],
+    "asked": [
+     [
+      "HP:0000078",
+      "absent"
+     ],
+     [
+      "HP:0001155",
+      "absent"
+     ],
+     [
+      "HP:0000589",
+      "present"
+     ],
+     [
+      "HP:0000486",
+      "absent"
+     ],
+     [
+      "HP:0007957",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     5.0,
+     3.0,
+     2.0,
+     2.0,
+     5.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.3707218330091564,
+      "chosen": "HP:0000078",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000078"
+     },
+     {
+      "seconds": 0.368289083999116,
+      "chosen": "HP:0001155",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001155"
+     },
+     {
+      "seconds": 0.30653858299774583,
+      "chosen": "HP:0000589",
+      "greedy_ig": "HP:0000589",
+      "greedy_top5": "HP:0000589"
+     },
+     {
+      "seconds": 0.3021624169923598,
+      "chosen": "HP:0000486",
+      "greedy_ig": "HP:0000518",
+      "greedy_top5": "HP:0000486"
+     },
+     {
+      "seconds": 0.28726379199360963,
+      "chosen": "HP:0007957",
+      "greedy_ig": "HP:0000612",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 26,
+    "disease_id": "OMIM:617871",
+    "seeds": [
+     "HP:0000504",
+     "HP:0007843",
+     "HP:0007737"
+    ],
+    "asked": [
+     [
+      "HP:0001123",
+      "unknown"
+     ],
+     [
+      "HP:0001133",
+      "absent"
+     ],
+     [
+      "HP:0000543",
+      "unknown"
+     ],
+     [
+      "HP:0000556",
+      "absent"
+     ],
+     [
+      "HP:0000572",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     18.0,
+     18.0,
+     8.0,
+     8.0,
+     5.0,
+     3.0
+    ],
+    "final_rank": 3.0,
+    "decisions": [
+     {
+      "seconds": 0.15852258299128152,
+      "chosen": "HP:0001123",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0000543"
+     },
+     {
+      "seconds": 0.15603800000099,
+      "chosen": "HP:0001133",
+      "greedy_ig": "HP:0001133",
+      "greedy_top5": "HP:0000543"
+     },
+     {
+      "seconds": 0.16763341700425372,
+      "chosen": "HP:0000543",
+      "greedy_ig": "HP:0007663",
+      "greedy_top5": "HP:0000556"
+     },
+     {
+      "seconds": 0.17309962499712128,
+      "chosen": "HP:0000556",
+      "greedy_ig": "HP:0007663",
+      "greedy_top5": "HP:0000556"
+     },
+     {
+      "seconds": 0.18428945798950735,
+      "chosen": "HP:0000572",
+      "greedy_ig": "HP:0007663",
+      "greedy_top5": "HP:0007663"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 27,
+    "disease_id": "OMIM:618049",
+    "seeds": [
+     "HP:0001288",
+     "HP:0002360",
+     "HP:0003808"
+    ],
+    "asked": [
+     [
+      "HP:0004305",
+      "present"
+     ],
+     [
+      "HP:0002540",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "present"
+     ],
+     [
+      "HP:0000750",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     18.0,
+     11.0,
+     5.0,
+     33.0,
+     14.0,
+     7.0
+    ],
+    "final_rank": 7.0,
+    "decisions": [
+     {
+      "seconds": 0.38657354199676774,
+      "chosen": "HP:0004305",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.3929046659904998,
+      "chosen": "HP:0002540",
+      "greedy_ig": "HP:0002194",
+      "greedy_top5": "HP:0001337"
+     },
+     {
+      "seconds": 0.38685470800555777,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001270"
+     },
+     {
+      "seconds": 0.3378149579948513,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.3530262499989476,
+      "chosen": "HP:0000750",
+      "greedy_ig": "HP:0002353",
+      "greedy_top5": "HP:0002353"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 28,
+    "disease_id": "OMIM:174810",
+    "seeds": [
+     "HP:0000234",
+     "HP:0003330",
+     "HP:0000153"
+    ],
+    "asked": [
+     [
+      "HP:0000377",
+      "unknown"
+     ],
+     [
+      "HP:0001367",
+      "unknown"
+     ],
+     [
+      "HP:0000164",
+      "present"
+     ],
+     [
+      "HP:0000692",
+      "absent"
+     ],
+     [
+      "HP:0001595",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     183.0,
+     183.0,
+     183.0,
+     109.0,
+     70.0,
+     37.0
+    ],
+    "final_rank": 37.0,
+    "decisions": [
+     {
+      "seconds": 0.3395868329971563,
+      "chosen": "HP:0000377",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000377"
+     },
+     {
+      "seconds": 0.33942433301126584,
+      "chosen": "HP:0001367",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002683"
+     },
+     {
+      "seconds": 0.34204579099605326,
+      "chosen": "HP:0000164",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002683"
+     },
+     {
+      "seconds": 0.34758874999533873,
+      "chosen": "HP:0000692",
+      "greedy_ig": "HP:0001595",
+      "greedy_top5": "HP:0000951"
+     },
+     {
+      "seconds": 0.32705087499925867,
+      "chosen": "HP:0001595",
+      "greedy_ig": "HP:0000951",
+      "greedy_top5": "HP:0001595"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261204,
+    "case_idx": 29,
+    "disease_id": "OMIM:300830",
+    "seeds": [
+     "HP:0007018",
+     "HP:0000736",
+     "HP:0003011"
+    ],
+    "asked": [
+     [
+      "HP:0000486",
+      "absent"
+     ],
+     [
+      "HP:0001574",
+      "absent"
+     ],
+     [
+      "HP:0000924",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0000750",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     107.0,
+     79.0,
+     42.0,
+     16.0,
+     10.0,
+     10.0
+    ],
+    "final_rank": 10.0,
+    "decisions": [
+     {
+      "seconds": 0.3770392919977894,
+      "chosen": "HP:0000486",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.35458866599947214,
+      "chosen": "HP:0001574",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001574"
+     },
+     {
+      "seconds": 0.3012119999912102,
+      "chosen": "HP:0000924",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.2881527910067234,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0000750",
+      "greedy_top5": "HP:0000729"
+     },
+     {
+      "seconds": 0.2782445420016302,
+      "chosen": "HP:0000750",
+      "greedy_ig": "HP:0000750",
+      "greedy_top5": "HP:0000729"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 0,
+    "disease_id": "OMIM:619367",
+    "seeds": [
+     "HP:0000969",
+     "HP:0002086",
+     "HP:0000951"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "unknown"
+     ],
+     [
+      "HP:0001250",
+      "absent"
+     ],
+     [
+      "HP:0002719",
+      "absent"
+     ],
+     [
+      "HP:0001510",
+      "absent"
+     ],
+     [
+      "HP:0005105",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     54.0,
+     54.0,
+     35.0,
+     23.0,
+     13.0,
+     7.0
+    ],
+    "final_rank": 7.0,
+    "decisions": [
+     {
+      "seconds": 0.5178071249974892,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0001871",
+      "greedy_top5": "HP:0001871"
+     },
+     {
+      "seconds": 0.48684795798908453,
+      "chosen": "HP:0001250",
+      "greedy_ig": "HP:0001871",
+      "greedy_top5": "HP:0001871"
+     },
+     {
+      "seconds": 0.4428362080070656,
+      "chosen": "HP:0002719",
+      "greedy_ig": "HP:0001871",
+      "greedy_top5": "HP:0002719"
+     },
+     {
+      "seconds": 0.6019761670031585,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0030680",
+      "greedy_top5": "HP:0001871"
+     },
+     {
+      "seconds": 0.3417294579994632,
+      "chosen": "HP:0005105",
+      "greedy_ig": "HP:0005105",
+      "greedy_top5": "HP:0005105"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 1,
+    "disease_id": "OMIM:618180",
+    "seeds": [
+     "HP:0000164",
+     "HP:0000152",
+     "HP:0000234"
+    ],
+    "asked": [
+     [
+      "HP:0001760",
+      "absent"
+     ],
+     [
+      "HP:0012372",
+      "absent"
+     ],
+     [
+      "HP:0009804",
+      "present"
+     ],
+     [
+      "HP:0008070",
+      "unknown"
+     ],
+     [
+      "HP:0100840",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     45.0,
+     18.0,
+     10.0,
+     7.0,
+     7.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.3739132500049891,
+      "chosen": "HP:0001760",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001760"
+     },
+     {
+      "seconds": 0.3295165830058977,
+      "chosen": "HP:0012372",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0012372"
+     },
+     {
+      "seconds": 0.247209708992159,
+      "chosen": "HP:0009804",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001595"
+     },
+     {
+      "seconds": 0.2517798749904614,
+      "chosen": "HP:0008070",
+      "greedy_ig": "HP:0008070",
+      "greedy_top5": "HP:0100840"
+     },
+     {
+      "seconds": 0.2686094160017092,
+      "chosen": "HP:0100840",
+      "greedy_ig": "HP:0001592",
+      "greedy_top5": "HP:0100840"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 2,
+    "disease_id": "OMIM:615282",
+    "seeds": [
+     "HP:0001557",
+     "HP:0000152",
+     "HP:0009815"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "unknown"
+     ],
+     [
+      "HP:0011927",
+      "absent"
+     ],
+     [
+      "HP:0001252",
+      "unknown"
+     ],
+     [
+      "HP:0001263",
+      "present"
+     ],
+     [
+      "HP:0011968",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     4.0,
+     4.0,
+     2.0,
+     2.0,
+     3.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.4147521660052007,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0011927"
+     },
+     {
+      "seconds": 0.36962883301021066,
+      "chosen": "HP:0011927",
+      "greedy_ig": "HP:0002011",
+      "greedy_top5": "HP:0011927"
+     },
+     {
+      "seconds": 0.352341833000537,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0002011",
+      "greedy_top5": "HP:0001252"
+     },
+     {
+      "seconds": 0.3589579999970738,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0002011",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.3842533330025617,
+      "chosen": "HP:0011968",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001510"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 3,
+    "disease_id": "OMIM:245348",
+    "seeds": [
+     "HP:0003287",
+     "HP:0012103",
+     "HP:0000924"
+    ],
+    "asked": [
+     [
+      "HP:0000496",
+      "present"
+     ],
+     [
+      "HP:0002500",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "unknown"
+     ],
+     [
+      "HP:0011923",
+      "absent"
+     ],
+     [
+      "HP:0008972",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     88.5,
+     43.0,
+     29.0,
+     29.0,
+     15.0,
+     7.0
+    ],
+    "final_rank": 7.0,
+    "decisions": [
+     {
+      "seconds": 0.33654562500305474,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.3364017919957405,
+      "chosen": "HP:0002500",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0002500"
+     },
+     {
+      "seconds": 0.32907316599448677,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.31809395900927484,
+      "chosen": "HP:0011923",
+      "greedy_ig": "HP:0011923",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.3549027500121156,
+      "chosen": "HP:0008972",
+      "greedy_ig": "HP:0008972",
+      "greedy_top5": "HP:0008972"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 4,
+    "disease_id": "OMIM:616394",
+    "seeds": [
+     "HP:0000479",
+     "HP:0000543",
+     "HP:0030629"
+    ],
+    "asked": [
+     [
+      "HP:0000512",
+      "absent"
+     ],
+     [
+      "HP:0000496",
+      "absent"
+     ],
+     [
+      "HP:0007843",
+      "unknown"
+     ],
+     [
+      "HP:0001123",
+      "absent"
+     ],
+     [
+      "HP:0007703",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     4.0,
+     2.0,
+     2.0,
+     2.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.21313141600694507,
+      "chosen": "HP:0000512",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0000512"
+     },
+     {
+      "seconds": 0.2112097920035012,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0000662",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.1718615830031922,
+      "chosen": "HP:0007843",
+      "greedy_ig": "HP:0000662",
+      "greedy_top5": "HP:0007843"
+     },
+     {
+      "seconds": 0.1719453340047039,
+      "chosen": "HP:0001123",
+      "greedy_ig": "HP:0000662",
+      "greedy_top5": "HP:0500087"
+     },
+     {
+      "seconds": 0.1924976250011241,
+      "chosen": "HP:0007703",
+      "greedy_ig": "HP:0000505",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 5,
+    "disease_id": "OMIM:610992",
+    "seeds": [
+     "HP:0001276",
+     "HP:0000961",
+     "HP:0003808"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "present"
+     ],
+     [
+      "HP:0000708",
+      "absent"
+     ],
+     [
+      "HP:0040064",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "absent"
+     ],
+     [
+      "HP:0011968",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     11.0,
+     466.0,
+     340.0,
+     178.0,
+     100.0,
+     100.0
+    ],
+    "final_rank": 100.0,
+    "decisions": [
+     {
+      "seconds": 0.41437341600249056,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0000271"
+     },
+     {
+      "seconds": 0.406529457992292,
+      "chosen": "HP:0000708",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0000708"
+     },
+     {
+      "seconds": 0.3534542080014944,
+      "chosen": "HP:0040064",
+      "greedy_ig": "HP:0040064",
+      "greedy_top5": "HP:0040064"
+     },
+     {
+      "seconds": 0.2862725419981871,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.2659874169912655,
+      "chosen": "HP:0011968",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0004325"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 6,
+    "disease_id": "OMIM:618916",
+    "seeds": [
+     "HP:0001263",
+     "HP:0006482",
+     "HP:0000534"
+    ],
+    "asked": [
+     [
+      "HP:0001252",
+      "absent"
+     ],
+     [
+      "HP:0002463",
+      "absent"
+     ],
+     [
+      "HP:0100840",
+      "absent"
+     ],
+     [
+      "HP:0000233",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     66.0,
+     23.0,
+     14.0,
+     8.0,
+     5.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.36805325000023004,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.3635037089989055,
+      "chosen": "HP:0002463",
+      "greedy_ig": "HP:0002463",
+      "greedy_top5": "HP:0100840"
+     },
+     {
+      "seconds": 0.32730041700415313,
+      "chosen": "HP:0100840",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0100840"
+     },
+     {
+      "seconds": 0.381512042004033,
+      "chosen": "HP:0000233",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0000233"
+     },
+     {
+      "seconds": 0.35299250000389293,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 7,
+    "disease_id": "OMIM:618187",
+    "seeds": [
+     "HP:0000078",
+     "HP:0004349",
+     "HP:0008232"
+    ],
+    "asked": [
+     [
+      "HP:0000140",
+      "present"
+     ],
+     [
+      "HP:0011969",
+      "absent"
+     ],
+     [
+      "HP:0000789",
+      "absent"
+     ],
+     [
+      "HP:0001507",
+      "present"
+     ],
+     [
+      "HP:0004325",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     6.0,
+     3.0,
+     3.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.2963042079936713,
+      "chosen": "HP:0000140",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000032"
+     },
+     {
+      "seconds": 0.22856912499992177,
+      "chosen": "HP:0011969",
+      "greedy_ig": "HP:0031103",
+      "greedy_top5": "HP:0000812"
+     },
+     {
+      "seconds": 0.2578480419906555,
+      "chosen": "HP:0000789",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0031103"
+     },
+     {
+      "seconds": 0.26174862499465235,
+      "chosen": "HP:0001507",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.33118566700431984,
+      "chosen": "HP:0004325",
+      "greedy_ig": "HP:0004325",
+      "greedy_top5": "HP:0004325"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 8,
+    "disease_id": "OMIM:617836",
+    "seeds": [
+     "HP:0001249",
+     "HP:0000750",
+     "HP:0002353"
+    ],
+    "asked": [
+     [
+      "HP:0020219",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "absent"
+     ],
+     [
+      "HP:0001344",
+      "absent"
+     ],
+     [
+      "HP:0000708",
+      "unknown"
+     ],
+     [
+      "HP:0100022",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     129.5,
+     163.5,
+     83.5,
+     50.5,
+     50.5,
+     41.0
+    ],
+    "final_rank": 41.0,
+    "decisions": [
+     {
+      "seconds": 0.3449657909950474,
+      "chosen": "HP:0020219",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001288"
+     },
+     {
+      "seconds": 0.3572184999939054,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0000708"
+     },
+     {
+      "seconds": 0.31748179098940454,
+      "chosen": "HP:0001344",
+      "greedy_ig": "HP:0000708",
+      "greedy_top5": "HP:0001344"
+     },
+     {
+      "seconds": 0.3235361249971902,
+      "chosen": "HP:0000708",
+      "greedy_ig": "HP:0100022",
+      "greedy_top5": "HP:0100022"
+     },
+     {
+      "seconds": 0.37483708299987484,
+      "chosen": "HP:0100022",
+      "greedy_ig": "HP:0100022",
+      "greedy_top5": "HP:0100022"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 9,
+    "disease_id": "OMIM:608930",
+    "seeds": [
+     "HP:0031703",
+     "HP:0000152",
+     "HP:0003457"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0000951",
+      "absent"
+     ],
+     [
+      "HP:0011805",
+      "present"
+     ],
+     [
+      "HP:0001324",
+      "present"
+     ],
+     [
+      "HP:0030319",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     5.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.3964154999994207,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.4327744170004735,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0001627"
+     },
+     {
+      "seconds": 0.39835858400329016,
+      "chosen": "HP:0011805",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0011805"
+     },
+     {
+      "seconds": 0.3443308749992866,
+      "chosen": "HP:0001324",
+      "greedy_ig": "HP:0001324",
+      "greedy_top5": "HP:0001626"
+     },
+     {
+      "seconds": 0.27444987499620765,
+      "chosen": "HP:0030319",
+      "greedy_ig": "HP:0003690",
+      "greedy_top5": "HP:0001626"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 10,
+    "disease_id": "OMIM:101800",
+    "seeds": [
+     "HP:0000153",
+     "HP:0001155",
+     "HP:0001760"
+    ],
+    "asked": [
+     [
+      "HP:0001999",
+      "unknown"
+     ],
+     [
+      "HP:0011927",
+      "present"
+     ],
+     [
+      "HP:0002683",
+      "unknown"
+     ],
+     [
+      "HP:0000288",
+      "absent"
+     ],
+     [
+      "HP:0001156",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     167.0,
+     167.0,
+     53.0,
+     53.0,
+     21.0,
+     21.0
+    ],
+    "final_rank": 21.0,
+    "decisions": [
+     {
+      "seconds": 0.4101347079995321,
+      "chosen": "HP:0001999",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.41387670900439844,
+      "chosen": "HP:0011927",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.41422770799545106,
+      "chosen": "HP:0002683",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002683"
+     },
+     {
+      "seconds": 0.4027997079974739,
+      "chosen": "HP:0000288",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001367"
+     },
+     {
+      "seconds": 0.37989412499882746,
+      "chosen": "HP:0001156",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001574"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 11,
+    "disease_id": "OMIM:619063",
+    "seeds": [
+     "HP:0100022",
+     "HP:0002375",
+     "HP:0002374"
+    ],
+    "asked": [
+     [
+      "HP:0002071",
+      "present"
+     ],
+     [
+      "HP:0002134",
+      "unknown"
+     ],
+     [
+      "HP:0002067",
+      "present"
+     ],
+     [
+      "HP:0001347",
+      "absent"
+     ],
+     [
+      "HP:0012444",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     6.0,
+     4.0,
+     4.0,
+     3.0,
+     2.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.31945270800497383,
+      "chosen": "HP:0002071",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.2979125840065535,
+      "chosen": "HP:0002134",
+      "greedy_ig": "HP:0002067",
+      "greedy_top5": "HP:0002134"
+     },
+     {
+      "seconds": 0.30252570800075773,
+      "chosen": "HP:0002067",
+      "greedy_ig": "HP:0002067",
+      "greedy_top5": "HP:0001300"
+     },
+     {
+      "seconds": 0.3001019160001306,
+      "chosen": "HP:0001347",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001347"
+     },
+     {
+      "seconds": 0.29142645800311584,
+      "chosen": "HP:0012444",
+      "greedy_ig": "HP:0002540",
+      "greedy_top5": "HP:0012444"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 12,
+    "disease_id": "OMIM:214110",
+    "seeds": [
+     "HP:0002683",
+     "HP:0007703",
+     "HP:0001840"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0012758",
+      "absent"
+     ],
+     [
+      "HP:0030680",
+      "unknown"
+     ],
+     [
+      "HP:0001595",
+      "absent"
+     ],
+     [
+      "HP:0000377",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     1.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.37764054100262,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0000119",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.31977733300300315,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0012758"
+     },
+     {
+      "seconds": 0.2918112080078572,
+      "chosen": "HP:0030680",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0030680"
+     },
+     {
+      "seconds": 0.28943858300044667,
+      "chosen": "HP:0001595",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001595"
+     },
+     {
+      "seconds": 0.286658749988419,
+      "chosen": "HP:0000377",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0000377"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 13,
+    "disease_id": "OMIM:618748",
+    "seeds": [
+     "HP:0000508",
+     "HP:0000707",
+     "HP:0001999"
+    ],
+    "asked": [
+     [
+      "HP:0000951",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "unknown"
+     ],
+     [
+      "HP:0000496",
+      "unknown"
+     ],
+     [
+      "HP:0000750",
+      "absent"
+     ],
+     [
+      "HP:0000218",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     113.0,
+     67.0,
+     67.0,
+     67.0,
+     48.0,
+     32.0
+    ],
+    "final_rank": 32.0,
+    "decisions": [
+     {
+      "seconds": 0.46295404199918266,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0030680"
+     },
+     {
+      "seconds": 0.3694319159985753,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.36701487499522045,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.36078400000405964,
+      "chosen": "HP:0000750",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0011968"
+     },
+     {
+      "seconds": 0.3598289579967968,
+      "chosen": "HP:0000218",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000218"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 14,
+    "disease_id": "OMIM:621424",
+    "seeds": [
+     "HP:0002121",
+     "HP:0000716",
+     "HP:0001260"
+    ],
+    "asked": [
+     [
+      "HP:0100543",
+      "unknown"
+     ],
+     [
+      "HP:0000496",
+      "absent"
+     ],
+     [
+      "HP:0000708",
+      "present"
+     ],
+     [
+      "HP:0002083",
+      "present"
+     ],
+     [
+      "HP:0001653",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     2.0,
+     2.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.2770888329978334,
+      "chosen": "HP:0100543",
+      "greedy_ig": "HP:0002500",
+      "greedy_top5": "HP:0001276"
+     },
+     {
+      "seconds": 0.28599333300371654,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0002315",
+      "greedy_top5": "HP:0001276"
+     },
+     {
+      "seconds": 0.2633270829974208,
+      "chosen": "HP:0000708",
+      "greedy_ig": "HP:0000708",
+      "greedy_top5": "HP:0000708"
+     },
+     {
+      "seconds": 0.3143368329911027,
+      "chosen": "HP:0002083",
+      "greedy_ig": "HP:0033689",
+      "greedy_top5": "HP:0001197"
+     },
+     {
+      "seconds": 0.3145867499988526,
+      "chosen": "HP:0001653",
+      "greedy_ig": "HP:0033689",
+      "greedy_top5": "HP:0001510"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 15,
+    "disease_id": "OMIM:612998",
+    "seeds": [
+     "HP:0003560",
+     "HP:0001671",
+     "HP:0001627"
+    ],
+    "asked": [
+     [
+      "HP:0001263",
+      "absent"
+     ],
+     [
+      "HP:0000478",
+      "unknown"
+     ],
+     [
+      "HP:0001510",
+      "unknown"
+     ],
+     [
+      "HP:0000369",
+      "absent"
+     ],
+     [
+      "HP:0001629",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.3899401250091614,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0040064",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.32664687499345746,
+      "chosen": "HP:0000478",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0000478"
+     },
+     {
+      "seconds": 0.3299525839975104,
+      "chosen": "HP:0001510",
+      "greedy_ig": "HP:0001510",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.32725824999215547,
+      "chosen": "HP:0000369",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0000369"
+     },
+     {
+      "seconds": 0.3234246669890126,
+      "chosen": "HP:0001629",
+      "greedy_ig": "HP:0012372",
+      "greedy_top5": "HP:0001629"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 16,
+    "disease_id": "OMIM:610805",
+    "seeds": [
+     "HP:0000069",
+     "HP:0000074",
+     "HP:0000079"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0001939",
+      "absent"
+     ],
+     [
+      "HP:0000924",
+      "present"
+     ],
+     [
+      "HP:0000078",
+      "absent"
+     ],
+     [
+      "HP:0000925",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     14.0,
+     7.0,
+     5.0,
+     27.0,
+     15.0,
+     15.0
+    ],
+    "final_rank": 15.0,
+    "decisions": [
+     {
+      "seconds": 0.3656513750029262,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001760"
+     },
+     {
+      "seconds": 0.3190101250074804,
+      "chosen": "HP:0001939",
+      "greedy_ig": "HP:0001939",
+      "greedy_top5": "HP:0001939"
+     },
+     {
+      "seconds": 0.28043829200032633,
+      "chosen": "HP:0000924",
+      "greedy_ig": "HP:0000924",
+      "greedy_top5": "HP:0000924"
+     },
+     {
+      "seconds": 0.3192445000022417,
+      "chosen": "HP:0000078",
+      "greedy_ig": "HP:0000078",
+      "greedy_top5": "HP:0000078"
+     },
+     {
+      "seconds": 0.310655332999886,
+      "chosen": "HP:0000925",
+      "greedy_ig": "HP:0030680",
+      "greedy_top5": "HP:0000925"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 17,
+    "disease_id": "OMIM:309560",
+    "seeds": [
+     "HP:0003011",
+     "HP:0001258",
+     "HP:0000707"
+    ],
+    "asked": [
+     [
+      "HP:0001324",
+      "unknown"
+     ],
+     [
+      "HP:0002500",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "unknown"
+     ],
+     [
+      "HP:0000478",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     115.0,
+     115.0,
+     85.0,
+     85.0,
+     48.0,
+     13.0
+    ],
+    "final_rank": 13.0,
+    "decisions": [
+     {
+      "seconds": 0.3027110000111861,
+      "chosen": "HP:0001324",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001347"
+     },
+     {
+      "seconds": 0.3058153749880148,
+      "chosen": "HP:0002500",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001347"
+     },
+     {
+      "seconds": 0.2922690830018837,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0000478"
+     },
+     {
+      "seconds": 0.28930799999216106,
+      "chosen": "HP:0000478",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0000478"
+     },
+     {
+      "seconds": 0.2625012499920558,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001347",
+      "greedy_top5": "HP:0003202"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 18,
+    "disease_id": "OMIM:618497",
+    "seeds": [
+     "HP:0004305",
+     "HP:0000707",
+     "HP:0002376"
+    ],
+    "asked": [
+     [
+      "HP:0000496",
+      "unknown"
+     ],
+     [
+      "HP:0001251",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "unknown"
+     ],
+     [
+      "HP:0001276",
+      "unknown"
+     ],
+     [
+      "HP:0001336",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     23.0,
+     23.0,
+     9.0,
+     9.0,
+     9.0,
+     6.0
+    ],
+    "final_rank": 6.0,
+    "decisions": [
+     {
+      "seconds": 0.445960124998237,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000234"
+     },
+     {
+      "seconds": 0.3653678340051556,
+      "chosen": "HP:0001251",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000234"
+     },
+     {
+      "seconds": 0.4033701669977745,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002493"
+     },
+     {
+      "seconds": 0.3356055830081459,
+      "chosen": "HP:0001276",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002493"
+     },
+     {
+      "seconds": 0.339287750000949,
+      "chosen": "HP:0001336",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002493"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 19,
+    "disease_id": "OMIM:237300",
+    "seeds": [
+     "HP:0004325",
+     "HP:0001251",
+     "HP:0000969"
+    ],
+    "asked": [
+     [
+      "HP:0100022",
+      "unknown"
+     ],
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0000496",
+      "absent"
+     ],
+     [
+      "HP:0001252",
+      "absent"
+     ],
+     [
+      "HP:0001903",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     12.5,
+     12.5,
+     5.5,
+     5.5,
+     3.0,
+     3.0
+    ],
+    "final_rank": 3.0,
+    "decisions": [
+     {
+      "seconds": 0.3978628339973511,
+      "chosen": "HP:0100022",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0100022"
+     },
+     {
+      "seconds": 0.3984423750080168,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000271",
+      "greedy_top5": "HP:0001510"
+     },
+     {
+      "seconds": 0.32787600001029205,
+      "chosen": "HP:0000496",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001252"
+     },
+     {
+      "seconds": 0.31113049999112263,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001903"
+     },
+     {
+      "seconds": 0.310790082992753,
+      "chosen": "HP:0001903",
+      "greedy_ig": "HP:0001987",
+      "greedy_top5": "HP:0001903"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 20,
+    "disease_id": "OMIM:615022",
+    "seeds": [
+     "HP:0001760",
+     "HP:0001574",
+     "HP:0008064"
+    ],
+    "asked": [
+     [
+      "HP:0000271",
+      "absent"
+     ],
+     [
+      "HP:0001019",
+      "unknown"
+     ],
+     [
+      "HP:0007431",
+      "absent"
+     ],
+     [
+      "HP:0000962",
+      "present"
+     ],
+     [
+      "HP:0001626",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     11.0,
+     6.0,
+     6.0,
+     4.0,
+     4.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.3524200420069974,
+      "chosen": "HP:0000271",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0000271"
+     },
+     {
+      "seconds": 0.2948218329984229,
+      "chosen": "HP:0001019",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0001019"
+     },
+     {
+      "seconds": 0.2835572920012055,
+      "chosen": "HP:0007431",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0007431"
+     },
+     {
+      "seconds": 0.3064093329885509,
+      "chosen": "HP:0000962",
+      "greedy_ig": "HP:0000962",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.2470702499995241,
+      "chosen": "HP:0001626",
+      "greedy_ig": "HP:0000982",
+      "greedy_top5": "HP:0000982"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 21,
+    "disease_id": "OMIM:600121",
+    "seeds": [
+     "HP:0001507",
+     "HP:0001939",
+     "HP:0004325"
+    ],
+    "asked": [
+     [
+      "HP:0012758",
+      "unknown"
+     ],
+     [
+      "HP:0001250",
+      "unknown"
+     ],
+     [
+      "HP:0001252",
+      "absent"
+     ],
+     [
+      "HP:0010701",
+      "absent"
+     ],
+     [
+      "HP:0030680",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     310.5,
+     310.5,
+     310.5,
+     157.0,
+     113.0,
+     77.0
+    ],
+    "final_rank": 77.0,
+    "decisions": [
+     {
+      "seconds": 0.39870774999144487,
+      "chosen": "HP:0012758",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.39910658400913235,
+      "chosen": "HP:0001250",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.39669570900150575,
+      "chosen": "HP:0001252",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000496"
+     },
+     {
+      "seconds": 0.35917491700092796,
+      "chosen": "HP:0010701",
+      "greedy_ig": "HP:0001510",
+      "greedy_top5": "HP:0010701"
+     },
+     {
+      "seconds": 0.34502425001119263,
+      "chosen": "HP:0030680",
+      "greedy_ig": "HP:0001392",
+      "greedy_top5": "HP:0001510"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 22,
+    "disease_id": "OMIM:610644",
+    "seeds": [
+     "HP:0001939",
+     "HP:0002664",
+     "HP:0006480"
+    ],
+    "asked": [
+     [
+      "HP:0002719",
+      "unknown"
+     ],
+     [
+      "HP:0002205",
+      "present"
+     ],
+     [
+      "HP:0002788",
+      "absent"
+     ],
+     [
+      "HP:0002090",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     37.0,
+     15.0,
+     7.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.38567058299668133,
+      "chosen": "HP:0002719",
+      "greedy_ig": "HP:0002719",
+      "greedy_top5": "HP:0002719"
+     },
+     {
+      "seconds": 0.3741236670030048,
+      "chosen": "HP:0002205",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0002205"
+     },
+     {
+      "seconds": 0.3502812500082655,
+      "chosen": "HP:0002788",
+      "greedy_ig": "HP:0005372",
+      "greedy_top5": "HP:0001744"
+     },
+     {
+      "seconds": 0.3454901249933755,
+      "chosen": "HP:0002090",
+      "greedy_ig": "HP:0005372",
+      "greedy_top5": "HP:0002090"
+     },
+     {
+      "seconds": 0.34688275000371505,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0005372",
+      "greedy_top5": "HP:0001263"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 23,
+    "disease_id": "OMIM:145750",
+    "seeds": [
+     "HP:0001039",
+     "HP:0003119",
+     "HP:0001574"
+    ],
+    "asked": [
+     [
+      "HP:0002240",
+      "unknown"
+     ],
+     [
+      "HP:0001507",
+      "absent"
+     ],
+     [
+      "HP:0003011",
+      "absent"
+     ],
+     [
+      "HP:0003124",
+      "absent"
+     ],
+     [
+      "HP:0003077",
+      "unknown"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.35294729100132827,
+      "chosen": "HP:0002240",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.35474395799974445,
+      "chosen": "HP:0001507",
+      "greedy_ig": "HP:0001507",
+      "greedy_top5": "HP:0001507"
+     },
+     {
+      "seconds": 0.3181356249988312,
+      "chosen": "HP:0003011",
+      "greedy_ig": "HP:0003011",
+      "greedy_top5": "HP:0003011"
+     },
+     {
+      "seconds": 0.2983079590048874,
+      "chosen": "HP:0003124",
+      "greedy_ig": "HP:0000924",
+      "greedy_top5": "HP:0003124"
+     },
+     {
+      "seconds": 0.3087036659999285,
+      "chosen": "HP:0003077",
+      "greedy_ig": "HP:0000924",
+      "greedy_top5": "HP:0001952"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 24,
+    "disease_id": "OMIM:619775",
+    "seeds": [
+     "HP:0002334",
+     "HP:0002269",
+     "HP:0012286"
+    ],
+    "asked": [
+     [
+      "HP:0001250",
+      "absent"
+     ],
+     [
+      "HP:0001760",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "unknown"
+     ],
+     [
+      "HP:0002536",
+      "absent"
+     ],
+     [
+      "HP:0001249",
+      "present"
+     ]
+    ],
+    "rank_trace": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "final_rank": 2.0,
+    "decisions": [
+     {
+      "seconds": 0.2986252080008853,
+      "chosen": "HP:0001250",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001250"
+     },
+     {
+      "seconds": 0.3024413750099484,
+      "chosen": "HP:0001760",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001760"
+     },
+     {
+      "seconds": 0.27213391700934153,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001263"
+     },
+     {
+      "seconds": 0.2731836250022752,
+      "chosen": "HP:0002536",
+      "greedy_ig": "HP:0000478",
+      "greedy_top5": "HP:0000951"
+     },
+     {
+      "seconds": 0.2689255419973051,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 25,
+    "disease_id": "OMIM:300915",
+    "seeds": [
+     "HP:0000568",
+     "HP:0000481",
+     "HP:0000598"
+    ],
+    "asked": [
+     [
+      "HP:0000078",
+      "absent"
+     ],
+     [
+      "HP:0001155",
+      "absent"
+     ],
+     [
+      "HP:0000589",
+      "present"
+     ],
+     [
+      "HP:0000486",
+      "absent"
+     ],
+     [
+      "HP:0007957",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     5.0,
+     3.0,
+     2.0,
+     2.0,
+     5.0,
+     4.0
+    ],
+    "final_rank": 4.0,
+    "decisions": [
+     {
+      "seconds": 0.3616088749986375,
+      "chosen": "HP:0000078",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000078"
+     },
+     {
+      "seconds": 0.32949062500847504,
+      "chosen": "HP:0001155",
+      "greedy_ig": "HP:0012758",
+      "greedy_top5": "HP:0001155"
+     },
+     {
+      "seconds": 0.30108320800354704,
+      "chosen": "HP:0000589",
+      "greedy_ig": "HP:0000589",
+      "greedy_top5": "HP:0000589"
+     },
+     {
+      "seconds": 0.30519791699771304,
+      "chosen": "HP:0000486",
+      "greedy_ig": "HP:0000518",
+      "greedy_top5": "HP:0000486"
+     },
+     {
+      "seconds": 0.28840750000381377,
+      "chosen": "HP:0007957",
+      "greedy_ig": "HP:0000612",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 26,
+    "disease_id": "OMIM:617871",
+    "seeds": [
+     "HP:0000504",
+     "HP:0007843",
+     "HP:0007737"
+    ],
+    "asked": [
+     [
+      "HP:0001123",
+      "absent"
+     ],
+     [
+      "HP:0000556",
+      "absent"
+     ],
+     [
+      "HP:0000543",
+      "unknown"
+     ],
+     [
+      "HP:0007663",
+      "present"
+     ],
+     [
+      "HP:0000512",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     18.0,
+     6.0,
+     4.0,
+     4.0,
+     3.0,
+     3.0
+    ],
+    "final_rank": 3.0,
+    "decisions": [
+     {
+      "seconds": 0.164695458006463,
+      "chosen": "HP:0001123",
+      "greedy_ig": "HP:0001123",
+      "greedy_top5": "HP:0000543"
+     },
+     {
+      "seconds": 0.1798474579991307,
+      "chosen": "HP:0000556",
+      "greedy_ig": "HP:0007663",
+      "greedy_top5": "HP:0000556"
+     },
+     {
+      "seconds": 0.1951149580127094,
+      "chosen": "HP:0000543",
+      "greedy_ig": "HP:0000543",
+      "greedy_top5": "HP:0000543"
+     },
+     {
+      "seconds": 0.1891459170001326,
+      "chosen": "HP:0007663",
+      "greedy_ig": "HP:0000662",
+      "greedy_top5": "HP:0007663"
+     },
+     {
+      "seconds": 0.186797917005606,
+      "chosen": "HP:0000512",
+      "greedy_ig": "HP:0001249",
+      "greedy_top5": "HP:0001249"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 27,
+    "disease_id": "OMIM:618049",
+    "seeds": [
+     "HP:0001288",
+     "HP:0002360",
+     "HP:0003808"
+    ],
+    "asked": [
+     [
+      "HP:0004305",
+      "present"
+     ],
+     [
+      "HP:0002540",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "present"
+     ],
+     [
+      "HP:0008936",
+      "present"
+     ],
+     [
+      "HP:0020219",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     18.0,
+     11.0,
+     5.0,
+     5.0,
+     3.0,
+     1.0
+    ],
+    "final_rank": 1.0,
+    "decisions": [
+     {
+      "seconds": 0.38324274998740293,
+      "chosen": "HP:0004305",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0004305"
+     },
+     {
+      "seconds": 0.3883670829964103,
+      "chosen": "HP:0002540",
+      "greedy_ig": "HP:0002194",
+      "greedy_top5": "HP:0001337"
+     },
+     {
+      "seconds": 0.38597337499959394,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001270"
+     },
+     {
+      "seconds": 0.384808292001253,
+      "chosen": "HP:0008936",
+      "greedy_ig": "HP:0008936",
+      "greedy_top5": "HP:0008936"
+     },
+     {
+      "seconds": 0.3978775419964222,
+      "chosen": "HP:0020219",
+      "greedy_ig": "HP:0002373",
+      "greedy_top5": "HP:0000718"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 28,
+    "disease_id": "OMIM:174810",
+    "seeds": [
+     "HP:0000234",
+     "HP:0003330",
+     "HP:0000153"
+    ],
+    "asked": [
+     [
+      "HP:0000377",
+      "absent"
+     ],
+     [
+      "HP:0000951",
+      "absent"
+     ],
+     [
+      "HP:0001507",
+      "present"
+     ],
+     [
+      "HP:0002644",
+      "absent"
+     ],
+     [
+      "HP:0001263",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     183.0,
+     96.0,
+     55.0,
+     354.0,
+     297.0,
+     191.0
+    ],
+    "final_rank": 191.0,
+    "decisions": [
+     {
+      "seconds": 0.34659225000359584,
+      "chosen": "HP:0000377",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0000377"
+     },
+     {
+      "seconds": 0.3153057500021532,
+      "chosen": "HP:0000951",
+      "greedy_ig": "HP:0000951",
+      "greedy_top5": "HP:0000951"
+     },
+     {
+      "seconds": 0.27233525000337977,
+      "chosen": "HP:0001507",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001270"
+     },
+     {
+      "seconds": 0.31410974999016616,
+      "chosen": "HP:0002644",
+      "greedy_ig": "HP:0001252",
+      "greedy_top5": "HP:0001270"
+     },
+     {
+      "seconds": 0.2942152920004446,
+      "chosen": "HP:0001263",
+      "greedy_ig": "HP:0001263",
+      "greedy_top5": "HP:0001252"
+     }
+    ]
+   },
+   {
+    "run_seed": 20261205,
+    "case_idx": 29,
+    "disease_id": "OMIM:300830",
+    "seeds": [
+     "HP:0007018",
+     "HP:0000736",
+     "HP:0003011"
+    ],
+    "asked": [
+     [
+      "HP:0000486",
+      "absent"
+     ],
+     [
+      "HP:0001574",
+      "unknown"
+     ],
+     [
+      "HP:0001249",
+      "absent"
+     ],
+     [
+      "HP:0001270",
+      "unknown"
+     ],
+     [
+      "HP:0000750",
+      "absent"
+     ]
+    ],
+    "rank_trace": [
+     107.0,
+     79.0,
+     79.0,
+     49.0,
+     49.0,
+     29.0
+    ],
+    "final_rank": 29.0,
+    "decisions": [
+     {
+      "seconds": 0.39073491700401064,
+      "chosen": "HP:0000486",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001999"
+     },
+     {
+      "seconds": 0.35966083299717866,
+      "chosen": "HP:0001574",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001574"
+     },
+     {
+      "seconds": 0.3530514169979142,
+      "chosen": "HP:0001249",
+      "greedy_ig": "HP:0001270",
+      "greedy_top5": "HP:0001249"
+     },
+     {
+      "seconds": 0.32840650000434835,
+      "chosen": "HP:0001270",
+      "greedy_ig": "HP:0000750",
+      "greedy_top5": "HP:0001270"
+     },
+     {
+      "seconds": 0.3312207909912104,
+      "chosen": "HP:0000750",
+      "greedy_ig": "HP:0000750",
+      "greedy_top5": "HP:0000750"
+     }
+    ]
+   }
+  ]
+ }
+}
