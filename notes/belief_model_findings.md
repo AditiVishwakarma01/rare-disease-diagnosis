@@ -210,3 +210,12 @@ p_hit and p_fa both land on grid edges, as eps does for the ontology model.
 Neither model's optimum is bracketed. Log-likelihoods are not comparable
 across the two models, because each model's greedy policy asks different
 questions.
+
+## Correction to the Dec 3 promotion note (2026-12-14)
+The "solo build" line above was accurate on Dec 3 and was overtaken the next
+day. Aditi's Dec 4 upload (d2da2e4) revised src/patient_simulator.py by 133
+lines, src/evaluation.py by 75 and src/policies.py by 98, and added src/mcts.py,
+src/expectimax.py and src/fast_candidates.py new. The simulator, the policy
+module and the evaluation harness are therefore joint: first versions mine,
+substantially revised by her. The planner and the exact expectimax comparator
+are hers. This matches the Author Contributions section of the report.
