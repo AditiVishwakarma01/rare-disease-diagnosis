@@ -13,7 +13,7 @@ A patient arrives with a few known symptoms. The agent keeps a probability over 
 | `results/` | Result files and run logs for every reported experiment, development and held-out test |
 | `notes/` | Working notes on the belief model |
 
-Belief model, data loading, candidate generation and baselines are Srujan's (see `notes/belief_model_findings.md`). The simulator, search planner, expectimax, random and static policies and the evaluation code are Aditi's and are described below.
+Belief model, data loading, candidate generation, metrics and the ranking baselines are Srujan's (see `notes/belief_model_findings.md`). The MCTS planner, the exact expectimax comparator, the vectorised candidate generator, the experiment runners and the test suite are Aditi's. The patient simulator, the policy module and the evaluation harness were started by Srujan and substantially revised by Aditi, and are described below.
 
 ## Setup
 
